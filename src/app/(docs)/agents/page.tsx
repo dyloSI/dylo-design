@@ -7,10 +7,12 @@ export const metadata: Metadata = {
   description: 'How a coding agent should consume the dylo design system.',
 }
 
-const DECISION = `Is this a product app (dylo, client app, dylo-templates/*)?
-├─ Yes → install "theme" + "catalyst-theme".
-│        Keep Catalyst, auth and the app shell from dylo-starter.
+const DECISION = `Is this a product app (dylo, new client app, dylo-templates/*)?
+├─ Yes → install "theme" and the components, pinned to a tag.
+│        Auth and the app shell come from dylo-starter, built on these components.
 │        Use the dashboard kit as the visual reference, not as a second app shell.
+├─ A client app already on Catalyst → keep "theme" + "catalyst-theme"
+│        until a ticket moves it. Do not fork Catalyst's components.
 └─ No  → marketing site, brand collateral, static mock, proposal:
          install "theme" + the components and the marketing-kit you need.`
 
@@ -25,7 +27,7 @@ export default function AgentsPage() {
 
       <Section
         title="Which layer do I use?"
-        description="The most common mistake is forking a Catalyst component to make it look on-brand. The compatibility layer already did that."
+        description="Every dylo product app is built with these components. Do not keep a copy of one that drifts: change it here, tag, install again."
       >
         <Code code={DECISION} language="decision" />
       </Section>

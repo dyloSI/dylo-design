@@ -229,7 +229,7 @@ export default function BrandPage() {
               Lucide
             </a>
             , at 16px in controls and 14px in dense rows, in the text colour of the control they sit in. Status icons
-            take the status hue. Product apps built on Catalyst keep Heroicons as shipped.
+            take the status hue. A client app still on Catalyst keeps Heroicons as shipped.
           </p>
         </Prose>
       </Section>

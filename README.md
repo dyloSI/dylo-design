@@ -43,14 +43,14 @@ four font families and the marketing effects, all resolving to dylo values in
 light and dark. Put `dark` on `<html>` to switch.
 
 Full instructions, including fonts, the theme switch and the Catalyst
-compatibility layer, are on the [Install page](https://design.dylo.dev/install).
+compatibility layer for older apps, are on the [Install page](https://design.dylo.dev/install).
 
 ### Items
 
 | Item                                  | What it installs                                                                           |
 | ------------------------------------- | ------------------------------------------------------------------------------------------ |
 | `theme`                               | Light and dark tokens plus the Tailwind v4 mapping. Start here.                            |
-| `catalyst-theme`                      | Remaps Tailwind `zinc`/`blue` onto the dylo grays for Catalyst apps.                       |
+| `catalyst-theme`                      | Remaps Tailwind `zinc`/`blue` onto the dylo grays, for client apps still on Catalyst.      |
 | `fonts`                               | Inter, Geist, Playfair Display and Commit Mono over CDNs, for consumers without next/font. |
 | `button` `dialog` `table` `toast` ... | 42 components, as TypeScript source you own, Radix underneath.                             |
 | `dashboard-kit`                       | Every product section as a page: shell, lists, details, dialogs, metrics, settings, auth.  |
@@ -67,10 +67,14 @@ pnpm dlx shadcn@latest add dyloAI/dylo-design/button#v2.0.0
 
 ### Which layer do I use?
 
-**Product apps** (internal dylo, client apps, `dylo-templates/*`) install
-`theme` + `catalyst-theme` and keep Catalyst from **dylo-starter** (including
-auth pages and app shell). The `dashboard-kit` is the visual reference for
-product screens, not a second app shell; borrow the components Catalyst lacks.
+**Product apps** (internal dylo, new client apps, `dylo-templates/*`) install
+`theme` and the components, pinned to a tag. **dylo-starter** is built on them,
+including the auth pages and the app shell. The `dashboard-kit` is the visual
+reference for product screens. A component an app needs and the registry lacks
+is added here first.
+
+**Client apps already built on Catalyst** keep `theme` + `catalyst-theme` until
+a ticket moves them.
 
 **Marketing / brand collateral** installs the components and `marketing-kit`.
 

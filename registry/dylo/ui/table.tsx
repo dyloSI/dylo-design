@@ -16,7 +16,7 @@ export function Table({
       <table
         data-slot="table"
         data-density={density}
-        className={cn('w-full min-w-max border-separate border-spacing-0 text-left text-sm', className)}
+        className={cn('w-full border-separate border-spacing-0 text-left text-sm', className)}
         {...props}
       />
     </div>

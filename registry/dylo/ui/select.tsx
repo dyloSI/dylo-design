@@ -23,10 +23,10 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive px-3 text-sm text-emphasis outline-hidden',
+        'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive pr-2.5 pl-3 text-left text-sm text-emphasis outline-hidden',
         'ring-focus transition duration-200 ease-in-out hover:bg-interactive-hover focus-visible:ring-2',
         'disabled:cursor-not-allowed disabled:opacity-70 data-[placeholder]:text-placeholder',
-        'data-[state=open]:bg-interactive-hover [&>span]:truncate',
+        'data-[state=open]:bg-interactive-hover [&>span]:min-w-0 [&>span]:flex-1 [&>span]:truncate',
         size === 'sm' ? 'h-8' : 'h-10',
         className
       )}

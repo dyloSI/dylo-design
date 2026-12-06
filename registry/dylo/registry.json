@@ -24,7 +24,7 @@
       "type": "registry:theme",
       "title": "dylo theme for Catalyst",
       "description": "Remaps Tailwind's zinc and blue scales onto the dylo grays so existing Catalyst components follow the theme in light and dark. Import after dylo-theme.css.",
-      "registryDependencies": ["dyloAI/dylo-design/theme"],
+      "registryDependencies": ["dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "theme/dylo-catalyst.css",
@@ -52,7 +52,7 @@
       "title": "Accordion",
       "description": "Stacked questions that open in place: the pricing FAQ. Each item is its own filled card; the chevron turns a quarter on open.",
       "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/accordion.tsx",
@@ -66,7 +66,7 @@
       "title": "Alert dialog",
       "description": "A confirmation that cannot be dismissed by clicking outside: delete a domain, revoke a key. Say what will happen in the description.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme", "dyloAI/dylo-design/button"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme", "dyloSI/dylo-design/button"],
       "files": [
         {
           "path": "ui/alert-dialog.tsx",
@@ -80,7 +80,7 @@
       "title": "Avatar",
       "description": "A person (round) or a team (rounded square). The fallback shows initials on a tinted tile.",
       "dependencies": ["class-variance-authority", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/avatar.tsx",
@@ -94,7 +94,7 @@
       "title": "Badge",
       "description": "A status or label chip. The tone carries meaning, so use each one for its status only: success (delivered, verified), warning (delayed, pending), error (bounced, failed), info (opened, clicked), neutral (queued, sent).",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/badge.tsx",
@@ -108,7 +108,7 @@
       "title": "Breadcrumb",
       "description": "The trail above a detail page: Domains > example.com.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/breadcrumb.tsx",
@@ -121,7 +121,7 @@
       "type": "registry:ui",
       "title": "Button group",
       "description": "Joins adjacent Buttons into one control: shared hairline, squared inner corners. Use for a split action or a small set of related toggles.",
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/button-group.tsx",
@@ -135,7 +135,7 @@
       "title": "Button",
       "description": "The interface action. `primary` is the solid accent (black in light, white in dark), `secondary` the translucent gray control, `ghost` text only. The default size is the 32px control the dashboard is built from.",
       "dependencies": ["class-variance-authority", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/button.tsx",
@@ -149,7 +149,7 @@
       "title": "Callout",
       "description": "An inline notice: a domain still verifying, a quota nearly reached, an action that cannot be undone. Icon, a sentence, an optional action.",
       "dependencies": ["class-variance-authority", "lucide-react"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/callout.tsx",
@@ -163,7 +163,7 @@
       "title": "Card",
       "description": "A grouped surface. `outline` is the hairline panel of the dashboard, `subtle` the filled one (FAQ items, stat tiles), `feature` the large marketing panel with a highlight across its top edge.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/card.tsx",
@@ -176,7 +176,7 @@
       "type": "registry:ui",
       "title": "Chart",
       "description": "Lightweight SVG charts for metrics: no chart library, server-rendered. Series colour comes from `currentColor`, so set it with a text utility (text-gray-12 for the main series, text-green-9 for deliverability).",
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/chart.tsx",
@@ -190,7 +190,7 @@
       "title": "Checkbox",
       "description": "A 16px square check. Checked and indeterminate fill with the accent.",
       "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/checkbox.tsx",
@@ -204,7 +204,7 @@
       "title": "Code block",
       "description": "Code in the system's mono face: inline Code, a CopyButton, line-numbered CodeLines with grayscale highlighting, and the framed CodeBlock with framework tabs and a copy button.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/code-block.tsx",
@@ -218,7 +218,7 @@
       "title": "Combobox",
       "description": "A searchable single choice for long lists: sending domain, audience, template. Arrow keys move, Enter picks, Escape closes.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme", "dyloAI/dylo-design/popover"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme", "dyloSI/dylo-design/popover"],
       "files": [
         {
           "path": "ui/combobox.tsx",
@@ -234,9 +234,9 @@
       "dependencies": ["radix-ui"],
       "registryDependencies": [
         "utils",
-        "dyloAI/dylo-design/theme",
-        "dyloAI/dylo-design/dropdown-menu",
-        "dyloAI/dylo-design/popover"
+        "dyloSI/dylo-design/theme",
+        "dyloSI/dylo-design/dropdown-menu",
+        "dyloSI/dylo-design/popover"
       ],
       "files": [
         {
@@ -251,7 +251,7 @@
       "title": "CTA button",
       "description": "The marketing call to action. `glass` is a translucent pane with a 2px hairline that fills solid and gains a soft glow on hover; `ghost` is the quiet secondary beside it. Use it on marketing pages and auth screens, not inside the product, where Button is the control.",
       "dependencies": ["class-variance-authority", "lucide-react", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/cta-button.tsx",
@@ -267,10 +267,10 @@
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "utils",
-        "dyloAI/dylo-design/theme",
-        "dyloAI/dylo-design/button",
-        "dyloAI/dylo-design/input",
-        "dyloAI/dylo-design/popover"
+        "dyloSI/dylo-design/theme",
+        "dyloSI/dylo-design/button",
+        "dyloSI/dylo-design/input",
+        "dyloSI/dylo-design/popover"
       ],
       "files": [
         {
@@ -285,7 +285,7 @@
       "title": "Dialog",
       "description": "A modal for a focused task: create an API key, add a domain, add a webhook. Header, body and a footer with the actions right-aligned.",
       "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/dialog.tsx",
@@ -299,7 +299,7 @@
       "title": "Dropdown menu",
       "description": "The action menu behind every \"...\" and the team switcher. Items are 32px, 8px-rounded, with an optional 16px icon and a trailing shortcut.",
       "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme", "dyloAI/dylo-design/popover"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme", "dyloSI/dylo-design/popover"],
       "files": [
         {
           "path": "ui/dropdown-menu.tsx",
@@ -312,7 +312,7 @@
       "type": "registry:ui",
       "title": "Empty state",
       "description": "What a list shows before it has rows: an icon tile, a title, one sentence and the action that fills it. Sits on the faint canvas grid.",
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/empty-state.tsx",
@@ -326,7 +326,7 @@
       "title": "Field and label",
       "description": "The label above a control: 14px, secondary text, no uppercase.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/field.tsx",
@@ -340,7 +340,7 @@
       "title": "Icon button",
       "description": "A square action that holds one icon: row menus, copy, close, toolbar export. Always give it an `aria-label`.",
       "dependencies": ["class-variance-authority", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/icon-button.tsx",
@@ -354,7 +354,7 @@
       "title": "Input",
       "description": "The text field. Translucent gray fill and hairline by default; `glass` is the larger frosted field of the auth screens. Pass `leading` or `trailing` for an icon, a prefix or an IconButton inside the field.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/input.tsx",
@@ -367,7 +367,7 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "A keyboard key: 20px square-ish chip, hidden on touch devices.",
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/kbd.tsx",
@@ -381,7 +381,7 @@
       "title": "Text link",
       "description": "An inline text link. `emphasis` is the bold link inside secondary copy (\"Don't have an account? Sign up\"), `underline` the legal-line link, `muted` the footer and navigation link.",
       "dependencies": ["class-variance-authority", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/link.tsx",
@@ -394,7 +394,7 @@
       "type": "registry:ui",
       "title": "Logo",
       "description": "The dylo mark or horizontal lockup from public/brand/: black on light, the reversed white file under `.dark`. Never redraw the mark; install brand-assets.",
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme", "dyloAI/dylo-design/brand-assets"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme", "dyloSI/dylo-design/brand-assets"],
       "files": [
         {
           "path": "ui/logo.tsx",
@@ -408,7 +408,7 @@
       "title": "Pagination",
       "description": "The footer of a list: \"1-40 of 1,204\" on the left, previous and next on the right. Pass hrefs for links, or onPrevious / onNext for buttons.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/pagination.tsx",
@@ -422,7 +422,7 @@
       "title": "Popover",
       "description": "The floating surface: near-opaque overlay fill, blur, a hairline ring.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/popover.tsx",
@@ -436,7 +436,7 @@
       "title": "Progress",
       "description": "A quota bar: emails sent this month, domains used. The fill turns to the warning tone past 80% and the error tone at the limit unless `tone` is set.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/progress.tsx",
@@ -450,7 +450,7 @@
       "title": "Radio group",
       "description": "A 16px ring; the checked dot is the accent.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/radio-group.tsx",
@@ -466,9 +466,9 @@
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "utils",
-        "dyloAI/dylo-design/theme",
-        "dyloAI/dylo-design/input",
-        "dyloAI/dylo-design/kbd"
+        "dyloSI/dylo-design/theme",
+        "dyloSI/dylo-design/input",
+        "dyloSI/dylo-design/kbd"
       ],
       "files": [
         {
@@ -483,7 +483,7 @@
       "title": "Select",
       "description": "A single-choice dropdown. The trigger matches Input; the menu is the shared popover surface. Filter bars use it for date range, status and API key.",
       "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/select.tsx",
@@ -497,7 +497,7 @@
       "title": "Separator",
       "description": "A 1px hairline. Pass children for the centred \"or\" divider of the auth screens.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/separator.tsx",
@@ -511,7 +511,7 @@
       "title": "Sheet",
       "description": "A panel that slides in from an edge: an event's detail beside the log, the mobile navigation. Uses the drawer easing.",
       "dependencies": ["class-variance-authority", "lucide-react", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/sheet.tsx",
@@ -524,7 +524,7 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "A loading placeholder in the interactive fill, gently pulsing.",
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/skeleton.tsx",
@@ -538,7 +538,7 @@
       "title": "Slider",
       "description": "A range input: a 4px rail, a gradient fill and a 20px thumb that grows on hover. Pass `marks` to label the stops underneath, as the pricing slider does.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/slider.tsx",
@@ -552,7 +552,7 @@
       "title": "Switch",
       "description": "An on/off toggle. On fills with the accent; the thumb is the opposite tone.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/switch.tsx",
@@ -565,7 +565,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "The list table. The header is a rounded, hairlined band; rows are 56px with a bottom hairline and a hover fill. `density=\"compact\"` gives the 44px rows of comparison tables and DNS records.",
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/table.tsx",
@@ -579,7 +579,7 @@
       "title": "Tabs",
       "description": "Switches between views of one page. `segmented` is the dashboard's Sending / Receiving control, `pill` the larger marketing toggle, `underline` the settings sub-navigation.",
       "dependencies": ["class-variance-authority", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/tabs.tsx",
@@ -592,7 +592,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "A multi-line text field with the same fill, hairline and states as Input.",
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/textarea.tsx",
@@ -606,7 +606,7 @@
       "title": "Toast",
       "description": "Transient confirmation at the bottom right: \"API key copied\", \"Domain added\". Mount <Toaster /> once, then call `toast()` from anywhere.",
       "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/toast.tsx",
@@ -619,7 +619,7 @@
       "type": "registry:ui",
       "title": "Toolbar",
       "description": "The filter bar above a list: a search that takes the free width, then fixed-width filters and an action at the end. Wraps on narrow screens.",
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/toolbar.tsx",
@@ -633,7 +633,7 @@
       "title": "Tooltip",
       "description": "A short label on hover or focus. Wrap the app (or the page) in TooltipProvider once.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "dyloAI/dylo-design/theme"],
+      "registryDependencies": ["utils", "dyloSI/dylo-design/theme"],
       "files": [
         {
           "path": "ui/tooltip.tsx",
@@ -649,41 +649,41 @@
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "utils",
-        "dyloAI/dylo-design/theme",
-        "dyloAI/dylo-design/alert-dialog",
-        "dyloAI/dylo-design/badge",
-        "dyloAI/dylo-design/button",
-        "dyloAI/dylo-design/callout",
-        "dyloAI/dylo-design/code-block",
-        "dyloAI/dylo-design/dialog",
-        "dyloAI/dylo-design/empty-state",
-        "dyloAI/dylo-design/field",
-        "dyloAI/dylo-design/input",
-        "dyloAI/dylo-design/select",
-        "dyloAI/dylo-design/table",
-        "dyloAI/dylo-design/avatar",
-        "dyloAI/dylo-design/card",
-        "dyloAI/dylo-design/checkbox",
-        "dyloAI/dylo-design/pagination",
-        "dyloAI/dylo-design/search",
-        "dyloAI/dylo-design/tabs",
-        "dyloAI/dylo-design/textarea",
-        "dyloAI/dylo-design/toolbar",
-        "dyloAI/dylo-design/cta-button",
-        "dyloAI/dylo-design/link",
-        "dyloAI/dylo-design/logo",
-        "dyloAI/dylo-design/separator",
-        "dyloAI/dylo-design/breadcrumb",
-        "dyloAI/dylo-design/switch",
-        "dyloAI/dylo-design/combobox",
-        "dyloAI/dylo-design/icon-button",
-        "dyloAI/dylo-design/tooltip",
-        "dyloAI/dylo-design/toast",
-        "dyloAI/dylo-design/date-range-picker",
-        "dyloAI/dylo-design/sheet",
-        "dyloAI/dylo-design/chart",
-        "dyloAI/dylo-design/dropdown-menu",
-        "dyloAI/dylo-design/progress"
+        "dyloSI/dylo-design/theme",
+        "dyloSI/dylo-design/alert-dialog",
+        "dyloSI/dylo-design/badge",
+        "dyloSI/dylo-design/button",
+        "dyloSI/dylo-design/callout",
+        "dyloSI/dylo-design/code-block",
+        "dyloSI/dylo-design/dialog",
+        "dyloSI/dylo-design/empty-state",
+        "dyloSI/dylo-design/field",
+        "dyloSI/dylo-design/input",
+        "dyloSI/dylo-design/select",
+        "dyloSI/dylo-design/table",
+        "dyloSI/dylo-design/avatar",
+        "dyloSI/dylo-design/card",
+        "dyloSI/dylo-design/checkbox",
+        "dyloSI/dylo-design/pagination",
+        "dyloSI/dylo-design/search",
+        "dyloSI/dylo-design/tabs",
+        "dyloSI/dylo-design/textarea",
+        "dyloSI/dylo-design/toolbar",
+        "dyloSI/dylo-design/cta-button",
+        "dyloSI/dylo-design/link",
+        "dyloSI/dylo-design/logo",
+        "dyloSI/dylo-design/separator",
+        "dyloSI/dylo-design/breadcrumb",
+        "dyloSI/dylo-design/switch",
+        "dyloSI/dylo-design/combobox",
+        "dyloSI/dylo-design/icon-button",
+        "dyloSI/dylo-design/tooltip",
+        "dyloSI/dylo-design/toast",
+        "dyloSI/dylo-design/date-range-picker",
+        "dyloSI/dylo-design/sheet",
+        "dyloSI/dylo-design/chart",
+        "dyloSI/dylo-design/dropdown-menu",
+        "dyloSI/dylo-design/progress"
       ],
       "files": [
         {
@@ -786,24 +786,24 @@
       "dependencies": ["lucide-react", "radix-ui"],
       "registryDependencies": [
         "utils",
-        "dyloAI/dylo-design/theme",
-        "dyloAI/dylo-design/avatar",
-        "dyloAI/dylo-design/button",
-        "dyloAI/dylo-design/cta-button",
-        "dyloAI/dylo-design/search",
-        "dyloAI/dylo-design/code-block",
-        "dyloAI/dylo-design/field",
-        "dyloAI/dylo-design/input",
-        "dyloAI/dylo-design/select",
-        "dyloAI/dylo-design/textarea",
-        "dyloAI/dylo-design/icon-button",
-        "dyloAI/dylo-design/logo",
-        "dyloAI/dylo-design/sheet",
-        "dyloAI/dylo-design/accordion",
-        "dyloAI/dylo-design/badge",
-        "dyloAI/dylo-design/slider",
-        "dyloAI/dylo-design/tabs",
-        "dyloAI/dylo-design/tooltip"
+        "dyloSI/dylo-design/theme",
+        "dyloSI/dylo-design/avatar",
+        "dyloSI/dylo-design/button",
+        "dyloSI/dylo-design/cta-button",
+        "dyloSI/dylo-design/search",
+        "dyloSI/dylo-design/code-block",
+        "dyloSI/dylo-design/field",
+        "dyloSI/dylo-design/input",
+        "dyloSI/dylo-design/select",
+        "dyloSI/dylo-design/textarea",
+        "dyloSI/dylo-design/icon-button",
+        "dyloSI/dylo-design/logo",
+        "dyloSI/dylo-design/sheet",
+        "dyloSI/dylo-design/accordion",
+        "dyloSI/dylo-design/badge",
+        "dyloSI/dylo-design/slider",
+        "dyloSI/dylo-design/tabs",
+        "dyloSI/dylo-design/tooltip"
       ],
       "files": [
         {

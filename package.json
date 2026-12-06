@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "description": "The dylo design system — brand tokens, Tailwind theme, React components and brand assets, published as a shadcn source registry.",
-  "homepage": "https://github.com/dyloAI/dylo-design#readme",
+  "homepage": "https://github.com/dyloSI/dylo-design#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dyloAI/dylo-design.git"
+    "url": "git+https://github.com/dyloSI/dylo-design.git"
   },
   "packageManager": "pnpm@11.2.2",
   "engines": {

@@ -4,7 +4,7 @@
 
 This project **is** the design system — a folder the compiler reads to ship tokens, fonts, assets, and components to consumers. Link `styles.css` to pick up the whole foundation.
 
-> **Sources.** Brand foundation (tokens, components, guideline specimens, brand book) was authored from scratch in an earlier design pass and imported here from an attached local codebase (`Dylo brand system design-3/`) — no external Figma. A GitHub repo, `dyloAI/dylo-design`, was also provided as a design-system reference; at the time of this build it returned empty (no default-branch tree, no readable files), so nothing could be imported from it. If it's populated later, re-run a sync to pull real product screens from it: https://github.com/dyloAI/dylo-design — exploring it further may reveal actual product UI worth recreating in a dedicated UI kit.
+> **Sources.** Brand foundation (tokens, components, guideline specimens, brand book) was authored from scratch in an earlier design pass and imported here from an attached local codebase (`Dylo brand system design-3/`) — no external Figma. A GitHub repo, `dyloSI/dylo-design`, was also provided as a design-system reference; at the time of this build it returned empty (no default-branch tree, no readable files), so nothing could be imported from it. If it's populated later, re-run a sync to pull real product screens from it: https://github.com/dyloSI/dylo-design — exploring it further may reveal actual product UI worth recreating in a dedicated UI kit.
 
 ---
 

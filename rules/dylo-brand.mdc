@@ -13,7 +13,7 @@ tagline. The visual system is quiet and monochrome, in a light and a dark
 theme: near-black on near-white, or white on black, with hue reserved for
 status.
 
-Full system: https://github.com/dyloAI/dylo-design · machine-readable index at
+Full system: https://github.com/dyloSI/dylo-design · machine-readable index at
 `/llms.txt` on the docs site.
 
 ## Non-negotiables
@@ -88,8 +88,8 @@ Input or Badge.
 Install with the shadcn CLI, do not clone the repo:
 
 ```bash
-pnpm dlx shadcn@latest add dyloAI/dylo-design/theme
-pnpm dlx shadcn@latest list dyloAI/dylo-design
+pnpm dlx shadcn@latest add dyloSI/dylo-design/theme
+pnpm dlx shadcn@latest list dyloSI/dylo-design
 ```
 
 ## Voice

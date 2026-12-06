@@ -10,8 +10,8 @@ For production code, install what you need with the shadcn CLI rather than
 copying files by hand — every item is versioned and pinnable:
 
 ```bash
-pnpm dlx shadcn@latest add dyloAI/dylo-design/theme
-pnpm dlx shadcn@latest list dyloAI/dylo-design
+pnpm dlx shadcn@latest add dyloSI/dylo-design/theme
+pnpm dlx shadcn@latest list dyloSI/dylo-design
 ```
 
 For throwaway artifacts (slides, mocks, static HTML), copy `public/brand/`

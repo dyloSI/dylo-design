@@ -20,9 +20,10 @@ plus the docs site that documents them. Two audiences share one source of truth:
   shadcn _source registry_. Because the repo is public, the shadcn CLI installs
   from it directly — no npm package, no registry server, no `shadcn build`.
 
-This repo does **not** own product app chrome (Catalyst Button, Sidebar, auth
-pages, application shell). Those live in **dylo-starter** and sync into other
-templates from there. See [Product apps and templates](#product-apps-and-templates).
+This repo owns the components every product app is built with. It does **not**
+own the product screens themselves (auth pages, application shell): those live
+in **dylo-starter**, built on these components, and sync into other templates
+from there. See [Product apps and templates](#product-apps-and-templates).
 
 Stack: Next.js 16 (App Router) + React 19, Tailwind CSS v4, Radix UI,
 TypeScript, pnpm 11, deployed on Vercel. Same stack as the apps that consume it.
@@ -45,44 +46,48 @@ a consumer never picks up an unreviewed change.
 
 The CLI needs a `components.json` in the consuming project. Write it by hand.
 Running `shadcn init` in an existing app rewrites the global stylesheet, which
-you do not want in a Catalyst project.
+you do not want.
 
 ### Which layer do I use?
 
 This is the decision agents get wrong most often.
 
 ```
-Is this a product app (internal dylo app, client app, or dylo-templates/*)?
-├─ Yes → install "theme" + "catalyst-theme".
-│ Keep Catalyst primitives, auth screens and the app shell from the
-│ template (dylo-starter lineage).
-│ Use "dashboard-kit" as the visual reference and borrow components
-│ Catalyst lacks (CodeBlock, Callout, EmptyState, Chart, Toast).
-│ Do not install it as a second app shell.
+Is this a product app (internal dylo app, new client app, or dylo-templates/*)?
+├─ Yes → install "theme" and the components, pinned to a tag.
+│ The auth screens and the app shell come from dylo-starter,
+│ which is built on these components.
+│ Use "dashboard-kit" as the visual reference.
+│ A component the registry lacks is added here first, then installed.
+├─ A client app already built on Catalyst → keep "theme" + "catalyst-theme"
+│ until a ticket moves it. Do not fork Catalyst's Button, Input or Badge:
+│ the remap already puts zinc and blue on the dylo grays.
 └─ No → marketing site, brand collateral, static mock, proposal surface:
  install "theme" + the components and "marketing-kit" you need.
 ```
 
-**Do not fork Catalyst's Button, Input or Badge to make them look on-brand.**
-The `catalyst-theme` item remaps Tailwind's `zinc` and `blue` scales onto the
-dylo grays, so every `zinc-800` in the app already renders a dylo gray and every
-focus ring is already neutral. A fork only creates something to keep in sync.
+Decided on 5 December 2026: every new dylo app, and every internal one, is
+built with these components. Catalyst left dylo-starter and the client
+platform.
+
+Do not edit an installed component in place. Change it here, tag, and install
+it again, so every app keeps the same pieces.
 
 ### Product apps and templates
 
 ```
 dylo-design → theme, brand-assets, agent-rules, components, kits
  ↓ pin shadcn add
-dylo-starter → canonical Catalyst + auth + app shell
+dylo-starter → auth + app shell, on these components
  ↓ allowlist sync (dylo-starter/scripts/sync-from-starter.mjs)
 space / numbers / sales
  ↓ clone once
 client apps → diverge freely; no required sync
 ```
 
-- **Style / brand updates** → bump pinned `theme` + `catalyst-theme` in starter
-  and templates.
-- **Product UI updates** (Catalyst, auth, shell patterns) → change starter, then
+- **Style / brand / component updates** → bump the pinned `theme` and
+  components in starter and templates.
+- **Product UI updates** (auth, shell patterns) → change starter, then
   run the template sync script. Client clones are not updated automatically.
 
 ### Import order
@@ -90,7 +95,7 @@ client apps → diverge freely; no required sync
 ```css
 @import 'tailwindcss';
 @import './dylo/dylo-theme.css';
-@import './dylo/dylo-catalyst.css'; /* product / Catalyst apps */
+@import './dylo/dylo-catalyst.css'; /* only a client app still on Catalyst */
 ```
 
 ### Themes
@@ -136,9 +141,9 @@ Geist (headings), Playfair Display (the marketing headline) and Commit Mono
 
 The theme puts Inter on `body` but sets **no** background or text colour
 there — a hard `background-color` on `body` would defeat an app's theme
-toggle. Put `bg-background text-emphasis` on `<body>` yourself, or keep
-Catalyst's usual `bg-white lg:bg-zinc-100 dark:bg-zinc-950`, which the
-compatibility layer resolves to the dylo grays.
+toggle. Put `bg-background text-emphasis` on `<body>` yourself. (A client app
+still on Catalyst may keep `bg-white lg:bg-zinc-100 dark:bg-zinc-950`, which the
+compatibility layer resolves to the dylo grays.)
 
 ### Inherit the rules
 
@@ -148,22 +153,22 @@ pnpm dlx shadcn@latest add dyloAI/dylo-design/agent-rules
 
 Installs the brand rule into `.cursor/rules/` and an ESLint config that fails
 raw hex values, Tailwind's default 50 to 950 palette, emoji and off-system font
-families — so drift is caught by the linter instead of in review. Catalyst apps
-should use the `dyloAdherenceCatalyst` export, which keeps `zinc-*` and
-`blue-*` legal.
+families — so drift is caught by the linter instead of in review. Product apps
+use `dyloAdherence`. A client app still on Catalyst uses the
+`dyloAdherenceCatalyst` export, which keeps `zinc-*` and `blue-*` legal.
 
 ### Releasing theme changes
 
-When tokens or the Catalyst remap change:
+When tokens, components or the Catalyst remap change:
 
 1. Land the change on `main` of this repo.
 2. Tag a release (`vX.Y.Z`).
 3. In **dylo-starter** and each template, re-install with the pin:
-   `pnpm dlx shadcn@latest add dyloAI/dylo-design/theme#vX.Y.Z` (and
-   `catalyst-theme` the same way).
+   `pnpm dlx shadcn@latest add dyloAI/dylo-design/theme#vX.Y.Z`, and each
+   installed component the same way.
 4. Open PRs in those template repos. Do **not** chase already-cloned client apps.
 
-After Catalyst / auth / shell changes in **dylo-starter**, run
+After auth / shell changes in **dylo-starter**, run
 `node scripts/sync-from-starter.mjs <name>` from **dylo-starter** (see that
 repo's TEMPLATE.md).
 
@@ -275,14 +280,14 @@ These bind you whether you are working here or in a consuming repo.
 - **Hue carries status, and only status.** Green success, amber warning, red
   error, blue information: `text-success`, `bg-warning`, `border-error`,
   `text-info`, or a 1 to 12 step (`green-9`, `red-a11`). Never Tailwind's
-  default 50 to 950 palette, and never hue as decoration. Catalyst apps may
-  keep `zinc-*` / `blue-*` when `catalyst-theme` is installed.
+  default 50 to 950 palette, and never hue as decoration. A client app still
+  on Catalyst may keep `zinc-*` / `blue-*` when `catalyst-theme` is installed.
 - **No raw hex.** Use a utility, or `var(--dylo-*)` outside Tailwind.
 - **Four families, each with one job.** Inter for the interface, Geist medium
   for headings, Playfair Display for the one large marketing headline, Commit
   Mono for code, IDs and keys.
-- **No emoji. Ever.** Lucide line icons at 16px in the interface. Product
-  Catalyst apps use Heroicons as shipped.
+- **No emoji. Ever.** Lucide line icons at 16px in the interface. A client
+  app still on Catalyst uses Heroicons as shipped.
 - **Shape.** 32px controls with `rounded-xl`; `rounded-2xl` panels with a
   `border-gray-a3` hairline; `rounded-3xl` marketing feature panels with the
   same hairline. Only overlays carry a shadow (`shadow-popover`,

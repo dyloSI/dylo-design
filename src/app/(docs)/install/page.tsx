@@ -144,8 +144,26 @@ export default function InstallPage() {
       </Section>
 
       <Section
-        title="Product apps (Catalyst and templates)"
-        description="Internal dylo apps, client apps, and everything under dylo-templates. Install theme and catalyst-theme; keep Catalyst, auth and the app shell from dylo-starter."
+        title="Product apps"
+        description="Internal dylo apps, new client apps, and everything under dylo-templates. Install theme and the components, pinned to a tag. dylo-starter is built on them, auth and the app shell included."
+      >
+        <div className="space-y-3">
+          <Command>{`${install('theme')}#${TAG}`}</Command>
+          <Command>{`${install('button')}#${TAG}`}</Command>
+        </div>
+        <Prose className="mt-4">
+          <p>
+            Do not edit an installed component in place, and do not keep one of your own that the registry should hold:
+            change it here, tag, and install it again. The dashboard kit is the reference for how the product should
+            look. After a release, re-install the pinned items in the starter and each template. Client clones are not
+            updated automatically.
+          </p>
+        </Prose>
+      </Section>
+
+      <Section
+        title="Client apps still on Catalyst"
+        description="A client app built before 5 December 2026 keeps Catalyst until a ticket moves it. Install theme and catalyst-theme."
       >
         <div className="space-y-3">
           <Command>{`${install('theme')}#${TAG}`}</Command>
@@ -155,9 +173,7 @@ export default function InstallPage() {
         <Prose className="mt-4">
           <p>
             Do not fork Catalyst&apos;s Button, Input or Badge to make them on-brand: the compatibility layer already
-            maps <code>zinc</code> and <code>blue</code> onto the dylo grays. The dashboard kit here is the reference
-            for how the product should look; dylo-starter is where product code lives. After a release, re-install the
-            pinned theme in the starter and each template. Client clones are not updated automatically.
+            maps <code>zinc</code> and <code>blue</code> onto the dylo grays.
           </p>
         </Prose>
       </Section>

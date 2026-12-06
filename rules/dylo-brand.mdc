@@ -63,18 +63,24 @@ Full system: https://github.com/dyloAI/dylo-design · machine-readable index at
 
 ## Which layer to build on
 
-**Product apps** (internal dylo apps, client apps, `dylo-templates/*`) install
-`theme` + `catalyst-theme`. Auth screens and the app shell live in
-**dylo-starter** (Catalyst).
+**Product apps** (internal dylo apps, new client apps, `dylo-templates/*`)
+install `theme` and the components they use, pinned to a tag. Auth screens
+and the app shell come from **dylo-starter**, which is built on these
+components (decided 5 December 2026).
 
-- Keep using Catalyst primitives. **Do not fork Catalyst's Button, Input or
-  Badge to make them on-brand** — the compatibility layer already did that,
-  and a fork will drift.
-- `zinc-*` and `blue-*` utilities are correct there; they resolve to the dylo
-  grays. Lint with `dyloAdherenceCatalyst`.
-- The `dashboard-kit` is the visual reference for product screens — list
-  pages, details, dialogs, empty states. Borrow its patterns and individual
-  components; do not install it as a second app shell.
+- Use this registry's `Button`, `Field`, `Input`, `Select`, `Dialog`, `Table`,
+  `Badge` and the rest. Do not keep a component of your own that the registry
+  should hold: add it here first, then install it.
+- Do not edit an installed component in place: change it here, tag, and
+  install it again.
+- Lint with `dyloAdherence`. Lucide icons.
+- The `dashboard-kit` is the visual reference for product screens: list
+  pages, details, dialogs, empty states.
+
+**Client apps already built on Catalyst** keep `theme` + `catalyst-theme`
+until a ticket moves them. There, `zinc-*` and `blue-*` resolve to the dylo
+grays; lint with `dyloAdherenceCatalyst`, and do not fork Catalyst's Button,
+Input or Badge.
 
 **Marketing / brand collateral** — sites, static mocks, proposals — install
 `theme`, the components you need and `marketing-kit`, and use them directly.

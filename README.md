@@ -20,14 +20,14 @@ server in the path.
 
 ```bash
 # What is available
-pnpm dlx shadcn@latest list dyloAI/dylo-design
+pnpm dlx shadcn@latest list dyloSI/dylo-design
 
 # The one item most projects need: light and dark tokens + the Tailwind v4 theme
-pnpm dlx shadcn@latest add dyloAI/dylo-design/theme
+pnpm dlx shadcn@latest add dyloSI/dylo-design/theme
 
 # Inspect anything before it touches your working tree
-pnpm dlx shadcn@latest view dyloAI/dylo-design/dialog
-pnpm dlx shadcn@latest add dyloAI/dylo-design/dialog --dry-run
+pnpm dlx shadcn@latest view dyloSI/dylo-design/dialog
+pnpm dlx shadcn@latest add dyloSI/dylo-design/dialog --dry-run
 ```
 
 Then, in your stylesheet:
@@ -62,7 +62,7 @@ Pin published install commands to a tag so consumers never pick up an
 unreviewed change:
 
 ```bash
-pnpm dlx shadcn@latest add dyloAI/dylo-design/button#v2.0.0
+pnpm dlx shadcn@latest add dyloSI/dylo-design/button#v2.0.0
 ```
 
 ### Which layer do I use?

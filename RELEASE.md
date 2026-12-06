@@ -6,29 +6,25 @@ agent-rules:
 
 1. Land the change on `main`.
 2. Tag a semver release: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-3. In **dylo-starter** and each template under `dylo-templates/*`, re-install
+3. In **dylo-starter**, the only template, and in dylo's own apps, re-install
    with the pin (adjust paths if `components.json` targets differ):
 
    ```bash
-   pnpm dlx shadcn@latest add dyloAI/dylo-design/theme#vX.Y.Z
+   pnpm dlx shadcn@latest add dyloSI/dylo-design/theme#vX.Y.Z
    # and each component the app installed, e.g.
-   pnpm dlx shadcn@latest add dyloAI/dylo-design/button#vX.Y.Z --overwrite
+   pnpm dlx shadcn@latest add dyloSI/dylo-design/button#vX.Y.Z --overwrite
    ```
 
    `catalyst-theme` only matters to a client app still on Catalyst.
 
-4. Open PRs in those template repos. Run each template’s typecheck / lint.
+4. Open a PR in each of those repositories. Run its typecheck / lint.
 5. **Do not** open sync PRs against already-cloned client apps unless the client
    asks.
 
 ## Product UI (auth, shell)
 
-Those files are owned by **dylo-starter**, not this repo. After changing them:
-
-1. Land in `dylo-starter`.
-2. From **dylo-starter**, run `node scripts/sync-from-starter.mjs <name>` for
-   each sibling template (see [TEMPLATE.md](https://github.com/dyloAI/dylo-starter/blob/main/TEMPLATE.md)).
-3. Open PRs in the template repos.
+Those files are owned by **dylo-starter**, not this repo. Change them there. An
+app already made from it is not kept in step.
 
 ## What not to release as product UI
 

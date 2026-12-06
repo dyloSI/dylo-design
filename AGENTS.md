@@ -36,12 +36,12 @@ You are in another repo and need dylo-branded UI. **Do not clone this
 repository.** Install the pieces you need:
 
 ```bash
-pnpm dlx shadcn@latest list dyloAI/dylo-design # everything available
-pnpm dlx shadcn@latest view dyloAI/dylo-design/dialog # inspect before installing
-pnpm dlx shadcn@latest add dyloAI/dylo-design/theme # install
+pnpm dlx shadcn@latest list dyloSI/dylo-design # everything available
+pnpm dlx shadcn@latest view dyloSI/dylo-design/dialog # inspect before installing
+pnpm dlx shadcn@latest add dyloSI/dylo-design/theme # install
 ```
 
-Pin published commands to a tag — `...add dyloAI/dylo-design/theme#v2.0.0` — so
+Pin published commands to a tag — `...add dyloSI/dylo-design/theme#v2.0.0` — so
 a consumer never picks up an unreviewed change.
 
 The CLI needs a `components.json` in the consuming project. Write it by hand.
@@ -148,7 +148,7 @@ compatibility layer resolves to the dylo grays.)
 ### Inherit the rules
 
 ```bash
-pnpm dlx shadcn@latest add dyloAI/dylo-design/agent-rules
+pnpm dlx shadcn@latest add dyloSI/dylo-design/agent-rules
 ```
 
 Installs the brand rule into `.cursor/rules/` and an ESLint config that fails
@@ -164,7 +164,7 @@ When tokens, components or the Catalyst remap change:
 1. Land the change on `main` of this repo.
 2. Tag a release (`vX.Y.Z`).
 3. In **dylo-starter** and each template, re-install with the pin:
-   `pnpm dlx shadcn@latest add dyloAI/dylo-design/theme#vX.Y.Z`, and each
+   `pnpm dlx shadcn@latest add dyloSI/dylo-design/theme#vX.Y.Z`, and each
    installed component the same way.
 4. Open PRs in those template repos. Do **not** chase already-cloned client apps.
 

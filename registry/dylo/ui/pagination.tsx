@@ -29,7 +29,7 @@ export function Pagination({
   const hasPrev = from > 1
   const hasNext = to < total
   const control =
-    'inline-flex size-8 items-center justify-center rounded-lg border border-gray-a3 text-default transition-colors hover:bg-interactive-hover hover:text-emphasis focus-visible:ring-2 ring-focus focus-visible:outline-hidden aria-disabled:pointer-events-none aria-disabled:opacity-40'
+    'inline-flex size-8 pointer-coarse:size-11 items-center justify-center rounded-lg border border-gray-a3 text-default transition-colors hover:bg-interactive-hover hover:text-emphasis focus-visible:ring-2 ring-focus focus-visible:outline-hidden aria-disabled:pointer-events-none aria-disabled:opacity-40'
 
   const item = (
     href: string | undefined,

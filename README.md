@@ -95,7 +95,8 @@ light and white in dark. Hue carries status only: green, amber, red and blue.
 for the one large marketing headline. Commit Mono for code, IDs and keys.
 
 **Shape.** 32px controls with 12px corners, 16px panel corners with a hairline,
-24px marketing feature panels. Only overlays cast a shadow.
+24px marketing feature panels. Only overlays cast a shadow. On a touch screen
+controls are 44px and the text in a field is 16px.
 
 **Effects.** Marketing surfaces get glass calls to action, a fading highlight
 line, a soft spotlight and a gradient headline. The dashboard stays flat.

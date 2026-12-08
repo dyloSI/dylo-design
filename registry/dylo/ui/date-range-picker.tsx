@@ -55,7 +55,7 @@ export function DateRangePicker({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         className={cn(
-          'flex h-8 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive px-3 text-sm text-emphasis outline-hidden',
+          'flex h-8 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive px-3 text-sm text-emphasis outline-hidden pointer-coarse:h-11 pointer-coarse:text-base',
           'ring-focus transition duration-200 ease-in-out hover:bg-interactive-hover focus-visible:ring-2 data-[state=open]:bg-interactive-hover',
           className
         )}
@@ -66,14 +66,14 @@ export function DateRangePicker({
         </span>
         <ChevronDown className="size-4 shrink-0 text-default" />
       </PopoverTrigger>
-      <PopoverContent className="w-64 p-1">
+      <PopoverContent className="max-h-(--radix-popover-content-available-height) w-64 overflow-y-auto p-1">
         <ul className="flex flex-col">
           {presets.map((p) => (
             <li key={p.value}>
               <button
                 type="button"
                 onClick={() => commit({ preset: p.value })}
-                className="flex h-8 w-full cursor-pointer items-center justify-between rounded-lg px-2 text-sm text-default outline-hidden hover:bg-interactive-hover hover:text-emphasis focus-visible:bg-interactive-hover"
+                className="flex h-8 w-full cursor-pointer items-center justify-between rounded-lg px-2 text-sm text-default outline-hidden hover:bg-interactive-hover hover:text-emphasis focus-visible:bg-interactive-hover pointer-coarse:h-11"
               >
                 {p.label}
                 {range.preset === p.value ? <Check className="size-4" /> : null}
@@ -84,7 +84,7 @@ export function DateRangePicker({
         <div className="-mx-1 my-1 h-px bg-gray-a3" />
         <div className="flex flex-col gap-2 p-2">
           <span className="text-xs font-medium text-gray-10">Custom range</span>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 pointer-coarse:grid-cols-1">
             <Input type="date" aria-label="From" value={from} onChange={(e) => setFrom(e.target.value)} />
             <Input type="date" aria-label="To" value={to} onChange={(e) => setTo(e.target.value)} />
           </div>

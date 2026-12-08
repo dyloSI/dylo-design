@@ -81,7 +81,12 @@ export const forms: ComponentDoc[] = [
         default: "'default'",
         description: 'Dashboard field, or the frosted auth field.',
       },
-      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'sm'", description: 'Height 32, 40 or 48px.' },
+      {
+        name: 'size',
+        type: "'sm' | 'md' | 'lg'",
+        default: "'sm'",
+        description: 'Height 32, 40 or 48px. 44, 44 or 48px on a touch screen.',
+      },
       { name: 'invalid', type: 'boolean', default: 'false', description: 'Error tone and `aria-invalid`.' },
       { name: 'leading', type: 'ReactNode', description: 'An icon inside the field, on the left.' },
       { name: 'trailing', type: 'ReactNode', description: 'A control inside the field, on the right.' },

@@ -67,7 +67,7 @@ export function Toaster({ duration = 4000 }: { duration?: number }) {
           </div>
           <ToastPrimitive.Close
             aria-label="Dismiss"
-            className="absolute top-2.5 right-2.5 inline-flex size-5 cursor-pointer items-center justify-center rounded-md text-default hover:bg-interactive-hover hover:text-emphasis"
+            className="absolute top-2.5 right-2.5 inline-flex size-5 cursor-pointer items-center justify-center rounded-md text-default hover:bg-interactive-hover hover:text-emphasis pointer-coarse:after:absolute pointer-coarse:after:-inset-3"
           >
             <X className="size-3.5" />
           </ToastPrimitive.Close>

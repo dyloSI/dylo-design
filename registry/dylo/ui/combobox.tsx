@@ -58,7 +58,7 @@ export function Combobox({
         aria-expanded={open}
         aria-controls={listId}
         className={cn(
-          'flex h-8 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive px-3 text-sm outline-hidden',
+          'flex h-8 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive px-3 text-sm outline-hidden pointer-coarse:h-11 pointer-coarse:text-base',
           'ring-focus transition duration-200 ease-in-out hover:bg-interactive-hover focus-visible:ring-2 data-[state=open]:bg-interactive-hover',
           current ? 'text-emphasis' : 'text-placeholder',
           className
@@ -90,7 +90,7 @@ export function Combobox({
                 pick(filtered[active].value)
               }
             }}
-            className="h-10 w-full bg-transparent text-sm text-emphasis outline-hidden placeholder:text-placeholder"
+            className="h-10 w-full bg-transparent text-sm text-emphasis outline-hidden placeholder:text-placeholder pointer-coarse:h-11 pointer-coarse:text-base"
           />
         </div>
         <ul id={listId} role="listbox" className="max-h-64 overflow-y-auto p-1">
@@ -103,7 +103,7 @@ export function Combobox({
               data-highlighted={i === active || undefined}
               onMouseEnter={() => setActive(i)}
               onClick={() => pick(o.value)}
-              className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm text-default data-[highlighted]:bg-interactive-hover data-[highlighted]:text-emphasis"
+              className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm text-default data-[highlighted]:bg-interactive-hover data-[highlighted]:text-emphasis pointer-coarse:h-11"
             >
               <span className="truncate">{o.label}</span>
               {o.hint ? <span className="truncate text-xs text-gray-10">{o.hint}</span> : null}

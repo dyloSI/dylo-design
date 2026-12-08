@@ -41,7 +41,7 @@ export function SearchTrigger({ className, children = 'Search...', ...props }: R
       type="button"
       data-slot="search-trigger"
       className={cn(
-        'flex h-8 w-full min-w-48 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive pr-1.5 pl-2.5 text-sm text-placeholder',
+        'flex h-8 w-full min-w-48 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive pr-1.5 pl-2.5 text-sm text-placeholder pointer-coarse:h-11 pointer-coarse:text-base',
         'ring-focus transition duration-200 ease-in-out hover:bg-interactive-hover focus-visible:ring-2 focus-visible:outline-hidden',
         className
       )}

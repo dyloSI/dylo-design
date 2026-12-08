@@ -46,6 +46,9 @@ Full system: https://github.com/dyloSI/dylo-design · machine-readable index at
   `rounded-2xl` with a `border-gray-a3` hairline; marketing feature panels are
   `rounded-3xl` with the same hairline. Overlays carry `shadow-popover` or
   `shadow-dialog`; nothing else floats.
+- **Touch.** On a touch screen (`pointer-coarse:`) controls are 44px tall and the
+  text in a field is 16px, because iOS zooms into a field with smaller text. The
+  components do it. A control or a field written by hand does the same.
 - **Two buttons, two places.** `Button` is the product control. `CtaButton`
   (glass) is for marketing pages and auth screens only. Never put glass in
   the product.

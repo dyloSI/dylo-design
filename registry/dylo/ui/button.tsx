@@ -6,7 +6,8 @@ import * as React from 'react'
 /**
  * The interface action. `primary` is the solid accent (black in light, white
  * in dark), `secondary` the translucent gray control, `ghost` text only.
- * The default size is the 32px control the dashboard is built from.
+ * The default size is the 32px control the dashboard is built from. On a touch
+ * screen `sm` and `md` are 44px tall, and `xs` takes the tap around it.
  */
 const buttonVariants = cva(
   [
@@ -37,9 +38,9 @@ const buttonVariants = cva(
         ],
       },
       size: {
-        xs: 'h-6 gap-1 rounded-lg px-2 text-xs',
-        sm: 'h-8 gap-1 rounded-xl px-3 text-sm',
-        md: 'h-10 gap-1.5 rounded-xl px-4 text-sm',
+        xs: 'h-6 gap-1 rounded-lg px-2 text-xs pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-[11px]',
+        sm: 'h-8 gap-1 rounded-xl px-3 text-sm pointer-coarse:h-11',
+        md: 'h-10 gap-1.5 rounded-xl px-4 text-sm pointer-coarse:h-11',
         lg: 'h-12 gap-2 rounded-2xl px-5 text-base',
       },
     },

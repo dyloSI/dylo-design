@@ -5,7 +5,8 @@ import * as React from 'react'
 /**
  * The text field. Translucent gray fill and hairline by default; `glass` is
  * the larger frosted field of the auth screens. Pass `leading` or `trailing`
- * for an icon, a prefix or an IconButton inside the field.
+ * for an icon, a prefix or an IconButton inside the field. On a touch screen
+ * the text is 16px, because iOS zooms into a field with smaller text.
  */
 const inputVariants = cva(
   [
@@ -24,9 +25,9 @@ const inputVariants = cva(
         glass: 'border-2 glass ring-gray-a4 focus-visible:ring-1',
       },
       size: {
-        sm: 'h-8 rounded-xl px-3 text-sm',
-        md: 'h-10 rounded-xl px-3 text-sm',
-        lg: 'h-12 rounded-2xl px-4 text-sm',
+        sm: 'h-8 rounded-xl px-3 text-sm pointer-coarse:h-11 pointer-coarse:text-base',
+        md: 'h-10 rounded-xl px-3 text-sm pointer-coarse:h-11 pointer-coarse:text-base',
+        lg: 'h-12 rounded-2xl px-4 text-sm pointer-coarse:text-base',
       },
     },
     defaultVariants: { variant: 'default', size: 'sm' },

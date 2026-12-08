@@ -78,7 +78,7 @@ function PasswordInput({ id, invalid }: { id: string; invalid?: boolean }) {
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Hide password' : 'Show password'}
-          className="mr-2 inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-default transition-colors hover:text-emphasis"
+          className="relative mr-2 inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-default transition-colors hover:text-emphasis pointer-coarse:after:absolute pointer-coarse:after:-inset-2"
         >
           {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
         </button>

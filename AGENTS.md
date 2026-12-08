@@ -292,6 +292,9 @@ These bind you whether you are working here or in a consuming repo.
   `border-gray-a3` hairline; `rounded-3xl` marketing feature panels with the
   same hairline. Only overlays carry a shadow (`shadow-popover`,
   `shadow-dialog`).
+- **Touch.** On a touch screen (`pointer-coarse:`) controls are 44px tall and the
+  text in a field is 16px, because iOS zooms into a field with smaller text. The
+  components do it. A control or a field written by hand does the same.
 - **Two buttons, two places.** `Button` is the product control. `CtaButton`
   (glass) is for marketing pages and auth screens only.
 - **Effects are for marketing.** `glass`, `glow-line`, `spotlight`,

@@ -14,9 +14,9 @@ export function RadioGroupItem({ className, ...props }: React.ComponentProps<typ
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
       className={cn(
-        'peer inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gray-a5 bg-interactive outline-hidden',
+        'peer relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gray-a5 bg-interactive outline-hidden',
         'ring-focus transition-colors duration-150 ease-in-out hover:border-gray-a7 focus-visible:ring-2',
-        'disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-accent',
+        'disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-accent pointer-coarse:after:absolute pointer-coarse:after:-inset-2',
         className
       )}
       {...props}

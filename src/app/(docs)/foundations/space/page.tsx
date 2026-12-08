@@ -34,6 +34,11 @@ const shadowClass: Record<string, string> = {
 
 const spacing = [
   { name: 'Control height', value: '32px (h-8)', use: 'The default button, input and select in the app.' },
+  {
+    name: 'Control height, touch',
+    value: '44px (pointer-coarse:h-11)',
+    use: 'The same controls on a phone or a tablet. Text in a field is 16px there, so iOS does not zoom in.',
+  },
   { name: 'Table row', value: '56px (h-14), 44px compact', use: 'List tables and DNS records.' },
   { name: 'Dashboard column', value: 'max 1104px, 40px side padding', use: 'Every dashboard page.' },
   { name: 'Marketing container', value: 'max 1280px, 24px side padding', use: 'Every marketing section.' },

@@ -11,11 +11,11 @@ export function Checkbox({ className, ...props }: React.ComponentProps<typeof Ch
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        'peer group inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-gray-a5 bg-interactive outline-hidden',
+        'peer group relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-gray-a5 bg-interactive outline-hidden',
         'ring-focus transition-colors duration-150 ease-in-out hover:border-gray-a7 focus-visible:ring-2',
         'data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=checked]:text-on-accent',
         'data-[state=indeterminate]:border-accent data-[state=indeterminate]:bg-accent data-[state=indeterminate]:text-on-accent',
-        'disabled:cursor-not-allowed disabled:opacity-50',
+        'disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:after:absolute pointer-coarse:after:-inset-2',
         className
       )}
       {...props}

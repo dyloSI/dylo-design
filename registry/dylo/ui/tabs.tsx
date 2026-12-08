@@ -36,10 +36,10 @@ const triggerVariants = cva(
     variants: {
       variant: {
         segmented:
-          'h-8 rounded-lg px-3 text-sm font-medium text-default hover:text-emphasis data-[state=active]:bg-interactive-hover data-[state=active]:text-emphasis',
-        pill: 'h-10 rounded-2xl px-4 text-sm font-semibold text-default hover:bg-interactive-hover data-[state=active]:bg-interactive data-[state=active]:text-emphasis data-[state=active]:hover:bg-interactive-hover',
+          'h-8 rounded-lg px-3 text-sm font-medium text-default hover:text-emphasis data-[state=active]:bg-interactive-hover data-[state=active]:text-emphasis pointer-coarse:h-11',
+        pill: 'h-10 rounded-2xl px-4 text-sm font-semibold text-default hover:bg-interactive-hover data-[state=active]:bg-interactive data-[state=active]:text-emphasis data-[state=active]:hover:bg-interactive-hover pointer-coarse:h-11',
         underline:
-          '-mb-px h-10 border-b-2 border-transparent text-sm font-medium text-default hover:text-emphasis data-[state=active]:border-gray-12 data-[state=active]:text-emphasis',
+          '-mb-px h-10 border-b-2 border-transparent text-sm font-medium text-default hover:text-emphasis data-[state=active]:border-gray-12 data-[state=active]:text-emphasis pointer-coarse:h-11',
       },
     },
     defaultVariants: { variant: 'segmented' },

@@ -28,7 +28,7 @@ const ctaButtonVariants = cva(
         ghost: 'border border-transparent bg-transparent text-gray-11 ring-gray-a2 hover:text-gray-12',
       },
       size: {
-        md: 'h-10 gap-1 rounded-2xl px-4 text-sm',
+        md: 'h-10 gap-1 rounded-2xl px-4 text-sm pointer-coarse:h-11',
         lg: 'h-12 gap-1 rounded-2xl px-5 text-base',
       },
     },

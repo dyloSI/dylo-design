@@ -10,9 +10,9 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof Swit
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        'peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-gray-a4 p-0.5 outline-hidden',
+        'peer relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-gray-a4 p-0.5 outline-hidden',
         'ring-focus transition-colors duration-200 ease-in-out focus-visible:ring-2',
-        'disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-accent',
+        'disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-accent pointer-coarse:after:absolute pointer-coarse:after:-inset-[13px]',
         className
       )}
       {...props}

@@ -35,7 +35,8 @@ export const actions: ComponentDoc[] = [
       },
       {
         title: 'Sizes',
-        description: 'The 32px `sm` is the default in the product. `md` and `lg` are for forms and auth screens.',
+        description:
+          'The 32px `sm` is the default in the product. `md` and `lg` are for forms and auth screens. On a touch screen `sm` and `md` are 44px.',
         render: (
           <>
             <Button size="xs">Extra small</Button>

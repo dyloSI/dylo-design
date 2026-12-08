@@ -23,7 +23,7 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive pr-2.5 pl-3 text-left text-sm text-emphasis outline-hidden',
+        'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive pr-2.5 pl-3 text-left text-sm text-emphasis outline-hidden pointer-coarse:h-11 pointer-coarse:text-base',
         'ring-focus transition duration-200 ease-in-out hover:bg-interactive-hover focus-visible:ring-2',
         'disabled:cursor-not-allowed disabled:opacity-70 data-[placeholder]:text-placeholder',
         'data-[state=open]:bg-interactive-hover [&>span]:min-w-0 [&>span]:flex-1 [&>span]:truncate',
@@ -81,7 +81,7 @@ export function SelectItem({ className, children, ...props }: React.ComponentPro
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        'relative flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg pr-8 pl-2 text-sm text-default outline-hidden select-none',
+        'relative flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg pr-8 pl-2 text-sm text-default outline-hidden select-none pointer-coarse:h-11',
         'data-[highlighted]:bg-interactive-hover data-[highlighted]:text-emphasis data-[state=checked]:text-emphasis',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:size-4',
         className

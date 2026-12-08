@@ -8,7 +8,8 @@ import * as React from 'react'
 
 /**
  * The action menu behind every "..." and the team switcher. Items are 32px,
- * 8px-rounded, with an optional 16px icon and a trailing shortcut.
+ * 8px-rounded, with an optional 16px icon and a trailing shortcut. On a touch
+ * screen they are 44px.
  */
 export const DropdownMenu = DropdownMenuPrimitive.Root
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger
@@ -17,7 +18,7 @@ export const DropdownMenuSub = DropdownMenuPrimitive.Sub
 export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup
 
 export const menuItemClass = [
-  'relative flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm text-default outline-hidden select-none',
+  'relative flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm text-default outline-hidden select-none pointer-coarse:h-11',
   'data-[highlighted]:bg-interactive-hover data-[highlighted]:text-emphasis',
   'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-default",
@@ -36,7 +37,11 @@ export function DropdownMenuContent({
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         align={align}
-        className={cn(popoverSurface, 'min-w-44 overflow-hidden p-1', className)}
+        className={cn(
+          popoverSurface,
+          'max-h-(--radix-dropdown-menu-content-available-height) min-w-44 overflow-x-hidden overflow-y-auto p-1',
+          className
+        )}
         {...props}
       />
     </DropdownMenuPrimitive.Portal>

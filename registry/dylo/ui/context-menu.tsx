@@ -16,7 +16,11 @@ export function ContextMenuContent({ className, ...props }: React.ComponentProps
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content
         data-slot="context-menu-content"
-        className={cn(popoverSurface, 'min-w-44 overflow-hidden p-1', className)}
+        className={cn(
+          popoverSurface,
+          'max-h-(--radix-context-menu-content-available-height) min-w-44 overflow-x-hidden overflow-y-auto p-1',
+          className
+        )}
         {...props}
       />
     </ContextMenuPrimitive.Portal>

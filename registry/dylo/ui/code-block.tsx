@@ -41,7 +41,7 @@ export function CopyButton({
       aria-label={copied ? 'Copied' : label}
       onClick={() => navigator.clipboard?.writeText(value).then(() => setCopied(true))}
       className={cn(
-        'inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gray-a3 text-default',
+        'relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gray-a3 text-default pointer-coarse:after:absolute pointer-coarse:after:-inset-[7px]',
         'ring-focus transition-colors duration-200 ease-in-out hover:bg-interactive-hover hover:text-emphasis focus-visible:ring-2 focus-visible:outline-hidden',
         className
       )}
@@ -167,7 +167,7 @@ export function CodeBlock({
                 aria-selected={selected}
                 onClick={() => setActive(i)}
                 className={cn(
-                  'relative h-8 shrink-0 cursor-pointer rounded-lg p-px text-sm ring-gray-a4 outline-hidden transition duration-200 ease-in-out focus-visible:ring-2',
+                  'relative h-8 shrink-0 cursor-pointer rounded-lg p-px text-sm ring-gray-a4 outline-hidden transition duration-200 ease-in-out focus-visible:ring-2 pointer-coarse:h-11',
                   selected ? 'bg-linear-to-b from-gray-a3 to-gray-a2 text-emphasis' : 'text-default hover:text-emphasis'
                 )}
               >

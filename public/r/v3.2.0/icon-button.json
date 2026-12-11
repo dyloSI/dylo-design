@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "title": "Icon button",
+  "description": "A square action that holds one icon: row menus, copy, close, toolbar export. Always give it an `aria-label`.",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/icon-button.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport { Slot } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * A square action that holds one icon: row menus, copy, close, toolbar\n * export. Always give it an `aria-label`. On a touch screen it takes a 44px\n * tap: `ghost` keeps its size, so it still fits inside a field or a row, and\n * the framed variants grow to match the Button beside them.\n */\nconst iconButtonVariants = cva(\n  [\n    'relative inline-flex shrink-0 cursor-pointer items-center justify-center select-none',\n    'border text-default transition-colors duration-200 ease-in-out',\n    'not-disabled:hover:bg-interactive-hover not-disabled:hover:text-emphasis',\n    'aria-expanded:bg-interactive-hover data-[state=open]:bg-interactive-hover',\n    'ring-focus focus-visible:ring-2 focus-visible:outline-hidden',\n    'disabled:cursor-not-allowed disabled:opacity-70',\n    \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n  ],\n  {\n    variants: {\n      variant: {\n        ghost: 'border-transparent bg-transparent',\n        outline: 'border-gray-a3 bg-transparent',\n        secondary: 'border-interactive bg-interactive',\n      },\n      size: {\n        xs: 'size-6 rounded-lg pointer-coarse:after:absolute pointer-coarse:after:-inset-[11px]',\n        sm: 'size-8 rounded-lg pointer-coarse:after:absolute pointer-coarse:after:-inset-[7px]',\n        md: 'size-10 rounded-xl pointer-coarse:after:absolute pointer-coarse:after:-inset-[3px]',\n      },\n    },\n    compoundVariants: [\n      {\n        variant: ['outline', 'secondary'],\n        size: ['sm', 'md'],\n        className: 'pointer-coarse:size-11 pointer-coarse:after:hidden',\n      },\n    ],\n    defaultVariants: {\n      variant: 'ghost',\n      size: 'sm',\n    },\n  }\n)\n\nexport interface IconButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof iconButtonVariants> {\n  asChild?: boolean\n}\n\nexport function IconButton({ className, variant, size, asChild = false, type = 'button', ...props }: IconButtonProps) {\n  const Comp = asChild ? Slot.Root : 'button'\n  return (\n    <Comp\n      data-slot=\"icon-button\"\n      type={asChild ? undefined : type}\n      className={cn(iconButtonVariants({ variant, size }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { iconButtonVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

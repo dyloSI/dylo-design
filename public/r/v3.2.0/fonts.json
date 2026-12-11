@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fonts",
+  "title": "dylo webfonts",
+  "description": "Inter, Geist, Playfair Display and Commit Mono over public CDNs, for consumers without a font pipeline. Must be the first line of your stylesheet. Next.js apps should use next/font instead.",
+  "files": [
+    {
+      "path": "registry/dylo/theme/dylo-fonts.css",
+      "content": "/* dylo — webfonts over CDNs, for consumers without a font pipeline.\n *\n * Must be the FIRST line of your stylesheet, ahead of `@import 'tailwindcss'`:\n * CSS only honours @import before every other rule. Next.js apps should load\n * the same families with next/font instead (see AGENTS.md).\n *\n * Inter (interface), Geist (display headings), Playfair Display (the largest\n * marketing headline) and Commit Mono (code). All four are open-licence.\n */\n@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap');\n@import url('https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5/index.css');\n",
+      "type": "registry:file",
+      "target": "~/src/styles/dylo/dylo-fonts.css"
+    }
+  ],
+  "type": "registry:item"
+}

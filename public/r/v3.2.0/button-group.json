@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "title": "Button group",
+  "description": "Joins adjacent Buttons into one control: shared hairline, squared inner corners. Use for a split action or a small set of related toggles.",
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/button-group.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport * as React from 'react'\n\n/**\n * Joins adjacent Buttons into one control: shared hairline, squared inner\n * corners. Use for a split action or a small set of related toggles.\n */\nexport function ButtonGroup({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"button-group\"\n      role=\"group\"\n      className={cn(\n        'inline-flex items-center',\n        '*:data-[slot=button]:rounded-none *:data-[slot=icon-button]:rounded-none',\n        '[&>*:first-child]:rounded-l-xl [&>*:last-child]:rounded-r-xl',\n        '[&>*:not(:first-child)]:-ml-px',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

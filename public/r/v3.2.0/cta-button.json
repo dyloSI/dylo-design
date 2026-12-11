@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-button",
+  "title": "CTA button",
+  "description": "The marketing call to action. `glass` is a translucent pane with a 2px hairline that fills solid and gains a soft glow on hover; `ghost` is the quiet secondary beside it. Use it on marketing pages and auth screens, not inside the product, where Button is the control.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/cta-button.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport { ChevronRight } from 'lucide-react'\nimport { Slot } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * The marketing call to action. `glass` is a translucent pane with a 2px\n * hairline that fills solid and gains a soft glow on hover; `ghost` is the\n * quiet secondary beside it. Use it on marketing pages and auth screens, not\n * inside the product, where Button is the control.\n */\nconst ctaButtonVariants = cva(\n  [\n    'group relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none',\n    'font-semibold transition-all duration-200 ease-in-out',\n    'focus-visible:ring-4 focus-visible:outline-hidden',\n    'disabled:cursor-not-allowed disabled:opacity-30',\n  ],\n  {\n    variants: {\n      variant: {\n        glass: [\n          'glass shadow-sm ring-gray-a4',\n          'not-disabled:hover:bg-(--dylo-glass-hover-fill) not-disabled:hover:text-(--dylo-glass-hover-text) not-disabled:hover:shadow-glow',\n          'focus-visible:bg-(--dylo-glass-hover-fill) focus-visible:text-(--dylo-glass-hover-text)',\n        ],\n        ghost: 'border border-transparent bg-transparent text-gray-11 ring-gray-a2 hover:text-gray-12',\n      },\n      size: {\n        md: 'h-10 gap-1 rounded-2xl px-4 text-sm pointer-coarse:h-11',\n        lg: 'h-12 gap-1 rounded-2xl px-5 text-base',\n      },\n    },\n    defaultVariants: {\n      variant: 'glass',\n      size: 'lg',\n    },\n  }\n)\n\nexport interface CtaButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof ctaButtonVariants> {\n  asChild?: boolean\n}\n\nexport function CtaButton({ className, variant, size, asChild = false, type = 'button', ...props }: CtaButtonProps) {\n  const Comp = asChild ? Slot.Root : 'button'\n  return (\n    <Comp\n      data-slot=\"cta-button\"\n      type={asChild ? undefined : type}\n      className={cn(ctaButtonVariants({ variant, size }), className)}\n      {...props}\n    />\n  )\n}\n\n/** The small trailing chevron a CTA carries; it inverts with the hover fill. */\nexport function CtaArrow({ className }: { className?: string }) {\n  return (\n    <ChevronRight\n      aria-hidden\n      strokeWidth={2.25}\n      className={cn('-mr-1.5 size-3.5 text-gray-9 transition-colors group-hover:text-current', className)}\n    />\n  )\n}\n\nexport { ctaButtonVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

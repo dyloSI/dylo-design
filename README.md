@@ -14,20 +14,21 @@ Docs site: **[design.dylo.dev](https://design.dylo.dev)** · Agent contract:
 
 ## Using it in a project
 
-This repo is a [shadcn source registry](https://ui.shadcn.com/docs/registry/github).
-The CLI installs from GitHub directly — there is no npm package and no registry
-server in the path.
+Each version of the registry is published at
+`https://design.dylo.dev/r/<version>/<item>.json`, and never changes. Name the
+version once, in `components.json`:
+
+```json
+"registries": { "@dylo": "https://design.dylo.dev/r/v3.2.0/{name}.json" }
+```
 
 ```bash
-# What is available
-pnpm dlx shadcn@latest list dyloSI/dylo-design
-
 # The one item most projects need: light and dark tokens + the Tailwind v4 theme
-pnpm dlx shadcn@latest add dyloSI/dylo-design/theme
+pnpm dlx shadcn@latest add @dylo/theme
 
 # Inspect anything before it touches your working tree
-pnpm dlx shadcn@latest view dyloSI/dylo-design/dialog
-pnpm dlx shadcn@latest add dyloSI/dylo-design/dialog --dry-run
+pnpm dlx shadcn@latest view @dylo/dialog
+pnpm dlx shadcn@latest add @dylo/dialog --dry-run
 ```
 
 Then, in your stylesheet:
@@ -58,12 +59,9 @@ compatibility layer for older apps, are on the [Install page](https://design.dyl
 | `brand-assets`                        | The mark and logo lockups (black, and white for dark), app icons, call backgrounds.        |
 | `agent-rules`                         | Cursor brand rule plus the ESLint adherence config.                                        |
 
-Pin published install commands to a tag so consumers never pick up an
-unreviewed change:
-
-```bash
-pnpm dlx shadcn@latest add dyloSI/dylo-design/button#v2.0.0
-```
+The version in `components.json` is the pin: a consumer never picks up an
+unreviewed change. `brand-assets` carries the SVG files; its PNG files are at
+`https://design.dylo.dev/brand/<file>`.
 
 ### Which layer do I use?
 

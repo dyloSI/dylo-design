@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Switches between views of one page. `segmented` is the dashboard's Sending / Receiving control, `pill` the larger marketing toggle, `underline` the settings sub-navigation.",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/tabs.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport { Tabs as TabsPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * Switches between views of one page. `segmented` is the dashboard's\n * Sending / Receiving control, `pill` the larger marketing toggle,\n * `underline` the settings sub-navigation.\n */\nexport const Tabs = TabsPrimitive.Root\nexport const TabsContent = TabsPrimitive.Content\n\nconst VariantContext = React.createContext<'segmented' | 'pill' | 'underline'>('segmented')\n\nconst listVariants = cva('inline-flex items-center', {\n  variants: {\n    variant: {\n      segmented: 'gap-1',\n      pill: 'flex-nowrap gap-2',\n      underline: 'w-full gap-5 border-b border-gray-a3',\n    },\n  },\n  defaultVariants: { variant: 'segmented' },\n})\n\nconst triggerVariants = cva(\n  [\n    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap outline-hidden select-none',\n    'ring-focus transition-colors duration-200 ease-in-out focus-visible:ring-2',\n    'disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',\n  ],\n  {\n    variants: {\n      variant: {\n        segmented:\n          'h-8 rounded-lg px-3 text-sm font-medium text-default hover:text-emphasis data-[state=active]:bg-interactive-hover data-[state=active]:text-emphasis pointer-coarse:h-11',\n        pill: 'h-10 rounded-2xl px-4 text-sm font-semibold text-default hover:bg-interactive-hover data-[state=active]:bg-interactive data-[state=active]:text-emphasis data-[state=active]:hover:bg-interactive-hover pointer-coarse:h-11',\n        underline:\n          '-mb-px h-10 border-b-2 border-transparent text-sm font-medium text-default hover:text-emphasis data-[state=active]:border-gray-12 data-[state=active]:text-emphasis pointer-coarse:h-11',\n      },\n    },\n    defaultVariants: { variant: 'segmented' },\n  }\n)\n\nexport function TabsList({\n  className,\n  variant = 'segmented',\n  ...props\n}: React.ComponentProps<typeof TabsPrimitive.List> & VariantProps<typeof listVariants>) {\n  const v = variant ?? 'segmented'\n  return (\n    <VariantContext.Provider value={v}>\n      <TabsPrimitive.List data-slot=\"tabs-list\" className={cn(listVariants({ variant: v }), className)} {...props} />\n    </VariantContext.Provider>\n  )\n}\n\nexport function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {\n  const variant = React.useContext(VariantContext)\n  return (\n    <TabsPrimitive.Trigger\n      data-slot=\"tabs-trigger\"\n      className={cn(triggerVariants({ variant }), className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

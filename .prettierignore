@@ -10,3 +10,6 @@ public/brand-book/
 out/
 .vercel/
 pnpm-lock.yaml
+
+# Published versions of the registry: written by `pnpm registry:publish`, never edited.
+public/r/

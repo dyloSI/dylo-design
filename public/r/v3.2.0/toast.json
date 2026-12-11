@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "title": "Toast",
+  "description": "Transient confirmation at the bottom right: \"API key copied\", \"Domain added\". Mount <Toaster /> once, then call `toast()` from anywhere.",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/toast.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { CircleAlert, CircleCheck, Info, X } from 'lucide-react'\nimport { Toast as ToastPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * Transient confirmation at the bottom right: \"API key copied\", \"Domain\n * added\". Mount <Toaster /> once, then call `toast()` from anywhere.\n */\ntype Tone = 'neutral' | 'success' | 'error' | 'info'\ntype ToastItem = { id: number; title: React.ReactNode; description?: React.ReactNode; tone: Tone }\n\nlet items: ToastItem[] = []\nlet nextId = 1\nconst listeners = new Set<() => void>()\nconst emit = () => listeners.forEach((l) => l())\n\nexport function toast(title: React.ReactNode, options: { description?: React.ReactNode; tone?: Tone } = {}) {\n  items = [...items, { id: nextId++, title, description: options.description, tone: options.tone ?? 'neutral' }]\n  emit()\n}\n\nfunction dismiss(id: number) {\n  items = items.filter((t) => t.id !== id)\n  emit()\n}\n\nconst subscribe = (l: () => void) => {\n  listeners.add(l)\n  return () => listeners.delete(l)\n}\n\nconst icons: Record<Tone, React.ReactNode> = {\n  neutral: null,\n  success: <CircleCheck className=\"size-4 text-success\" />,\n  error: <CircleAlert className=\"size-4 text-error\" />,\n  info: <Info className=\"size-4 text-info\" />,\n}\n\nexport function Toaster({ duration = 4000 }: { duration?: number }) {\n  const list = React.useSyncExternalStore(\n    subscribe,\n    () => items,\n    () => items\n  )\n\n  return (\n    <ToastPrimitive.Provider duration={duration} swipeDirection=\"right\">\n      {list.map((t) => (\n        <ToastPrimitive.Root\n          key={t.id}\n          onOpenChange={(open) => !open && dismiss(t.id)}\n          className={cn(\n            'group relative flex w-full items-start gap-2.5 rounded-xl bg-overlay p-3 pr-9 text-emphasis shadow-popover backdrop-blur-xl',\n            'data-[state=closed]:animate-fade-out data-[state=open]:animate-slide-up-fade',\n            'data-[swipe=end]:animate-fade-out data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)'\n          )}\n        >\n          {icons[t.tone] ? <span className=\"mt-0.5\">{icons[t.tone]}</span> : null}\n          <div className=\"flex flex-col gap-0.5\">\n            <ToastPrimitive.Title className=\"text-sm font-medium\">{t.title}</ToastPrimitive.Title>\n            {t.description ? (\n              <ToastPrimitive.Description className=\"text-sm text-default\">{t.description}</ToastPrimitive.Description>\n            ) : null}\n          </div>\n          <ToastPrimitive.Close\n            aria-label=\"Dismiss\"\n            className=\"absolute top-2.5 right-2.5 inline-flex size-5 cursor-pointer items-center justify-center rounded-md text-default hover:bg-interactive-hover hover:text-emphasis pointer-coarse:after:absolute pointer-coarse:after:-inset-3\"\n          >\n            <X className=\"size-3.5\" />\n          </ToastPrimitive.Close>\n        </ToastPrimitive.Root>\n      ))}\n      <ToastPrimitive.Viewport\n        aria-label=\"Notifications\"\n        className=\"fixed right-0 bottom-0 z-[100] flex w-full max-w-sm flex-col gap-2 p-4 outline-hidden\"\n      />\n    </ToastPrimitive.Provider>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

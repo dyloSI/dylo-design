@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo",
+  "title": "Logo",
+  "description": "The dylo mark or horizontal lockup from public/brand/: black on light, the reversed white file under `.dark`. Never redraw the mark; install brand-assets.",
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json",
+    "https://design.dylo.dev/r/v3.2.0/brand-assets.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/logo.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport * as React from 'react'\n\n/**\n * The dylo mark or horizontal lockup from public/brand/: black on light,\n * the reversed white file under `.dark`. Never redraw the mark; install\n * brand-assets.\n */\nexport function Logo({\n  variant = 'mark',\n  className,\n  ...props\n}: { variant?: 'mark' | 'lockup' } & Omit<React.ComponentProps<'span'>, 'children'>) {\n  const base = variant === 'mark' ? '/brand/dylo-mark' : '/brand/dylo-logo-horizontal'\n  const size = variant === 'mark' ? { width: 64, height: 56 } : { width: 236, height: 96 }\n  return (\n    <span\n      data-slot=\"logo\"\n      className={cn('inline-flex shrink-0', variant === 'mark' ? 'h-6' : 'h-8', className)}\n      {...props}\n    >\n      {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, consumers may not use next/image */}\n      <img src={`${base}.svg`} alt=\"dylo\" {...size} className=\"h-full w-auto dark:hidden\" />\n      {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, consumers may not use next/image */}\n      <img src={`${base}-reversed.svg`} alt=\"dylo\" {...size} className=\"hidden h-full w-auto dark:block\" />\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

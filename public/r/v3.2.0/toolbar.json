@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "title": "Toolbar",
+  "description": "The filter bar above a list: a search that takes the free width, then fixed-width filters and an action at the end. Wraps on narrow screens.",
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/toolbar.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport * as React from 'react'\n\n/**\n * The filter bar above a list: a search that takes the free width, then\n * fixed-width filters and an action at the end. Wraps on narrow screens.\n */\nexport function Toolbar({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"toolbar\"\n      role=\"toolbar\"\n      className={cn(\n        'flex flex-wrap items-center gap-2 [&>[data-slot=input-group]]:min-w-56 [&>[data-slot=input-group]]:flex-1',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\n/** Holds one filter at a fixed width so the bar does not jump. */\nexport function ToolbarItem({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"toolbar-item\" className={cn('w-full sm:w-44', className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

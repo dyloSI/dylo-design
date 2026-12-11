@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "title": "Text link",
+  "description": "An inline text link. `emphasis` is the bold link inside secondary copy (\"Don't have an account? Sign up\"), `underline` the legal-line link, `muted` the footer and navigation link.",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/link.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport { Slot } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * An inline text link. `emphasis` is the bold link inside secondary copy\n * (\"Don't have an account? Sign up\"), `underline` the legal-line link,\n * `muted` the footer and navigation link.\n */\nconst textLinkVariants = cva(\n  'rounded-sm ring-focus outline-hidden transition-colors duration-150 ease-in-out focus-visible:ring-2',\n  {\n    variants: {\n      variant: {\n        emphasis: 'font-semibold text-gray-12 hover:text-gray-11',\n        underline: 'text-gray-11 underline underline-offset-2 hover:no-underline',\n        muted: 'text-default hover:text-emphasis focus-visible:text-emphasis',\n        dotted: 'cursor-help text-emphasis underline decoration-dotted underline-offset-2',\n      },\n    },\n    defaultVariants: { variant: 'emphasis' },\n  }\n)\n\nexport interface TextLinkProps extends React.ComponentProps<'a'>, VariantProps<typeof textLinkVariants> {\n  asChild?: boolean\n}\n\nexport function TextLink({ className, variant, asChild = false, ...props }: TextLinkProps) {\n  const Comp = asChild ? Slot.Root : 'a'\n  return <Comp data-slot=\"text-link\" className={cn(textLinkVariants({ variant }), className)} {...props} />\n}\n\nexport { textLinkVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

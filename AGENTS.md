@@ -16,9 +16,10 @@ plus the docs site that documents them. Two audiences share one source of truth:
   There is no copy step, so a preview on the site cannot drift from what a
   consumer installs. Every component page renders its examples in both themes,
   and `/kits` renders every dashboard section and marketing page full-size.
-- **The registry** at `registry/` plus [registry.json](registry.json) is a
-  shadcn _source registry_. Because the repo is public, the shadcn CLI installs
-  from it directly — no npm package, no registry server, no `shadcn build`.
+- **The registry** at `registry/` plus [registry.json](registry.json) is the
+  source of the shadcn registry. `pnpm registry:publish vX.Y.Z` builds one
+  version into `public/r/vX.Y.Z/`, and the site serves it at
+  `design.dylo.dev/r/vX.Y.Z/<item>.json`. No npm package.
 
 This repo owns the components every product app is built with. It does **not**
 own the product screens themselves (auth pages, application shell): those live
@@ -35,14 +36,28 @@ TypeScript, pnpm 11, deployed on Vercel. Same stack as the apps that consume it.
 You are in another repo and need dylo-branded UI. **Do not clone this
 repository.** Install the pieces you need:
 
-```bash
-pnpm dlx shadcn@latest list dyloSI/dylo-design # everything available
-pnpm dlx shadcn@latest view dyloSI/dylo-design/dialog # inspect before installing
-pnpm dlx shadcn@latest add dyloSI/dylo-design/theme # install
+```jsonc
+// components.json: one line names the version for every item
+"registries": { "@dylo": "https://design.dylo.dev/r/v3.2.0/{name}.json" }
 ```
 
-Pin published commands to a tag — `...add dyloSI/dylo-design/theme#v2.0.0` — so
-a consumer never picks up an unreviewed change.
+```bash
+pnpm dlx shadcn@latest view @dylo/dialog # inspect before installing
+pnpm dlx shadcn@latest add @dylo/theme @dylo/dialog # install
+```
+
+Each version is published once, at `design.dylo.dev/r/<version>/`, and never
+changes, so a consumer never picks up an unreviewed change. An item brings the
+items it needs from the same version. To move a project to a new version,
+change the version in that line and add its items again with `--overwrite`.
+
+`brand-assets` carries the SVG files. Its PNG files are served as they are, at
+`design.dylo.dev/brand/<file>`: the CLI carries a file as text, and a PNG
+would arrive broken.
+
+Until this repository moves into dylo's monorepo it is public, and
+`dyloSI/dylo-design/<item>#<tag>` still installs from GitHub. Do not write it
+in anything new.
 
 The CLI needs a `components.json` in the consuming project. Write it by hand.
 Running `shadcn init` in an existing app rewrites the global stylesheet, which
@@ -148,7 +163,7 @@ compatibility layer resolves to the dylo grays.)
 ### Inherit the rules
 
 ```bash
-pnpm dlx shadcn@latest add dyloSI/dylo-design/agent-rules
+pnpm dlx shadcn@latest add @dylo/agent-rules
 ```
 
 Installs the brand rule into `.cursor/rules/` and an ESLint config that fails
@@ -162,10 +177,10 @@ use `dyloAdherence`. A client app still on Catalyst uses the
 When tokens, components or the Catalyst remap change:
 
 1. Land the change on `main` of this repo.
-2. Tag a release (`vX.Y.Z`).
-3. In **dylo-starter** and each template, re-install with the pin:
-   `pnpm dlx shadcn@latest add dyloSI/dylo-design/theme#vX.Y.Z`, and each
-   installed component the same way.
+2. Publish it: `pnpm registry:publish vX.Y.Z`, in a pull request of its own,
+   and tag that commit `vX.Y.Z`. See [RELEASE.md](RELEASE.md).
+3. In **dylo-starter** and each template, set that version in the `@dylo` line
+   of `components.json` and add each installed item again with `--overwrite`.
 4. Open PRs in those template repos. Do **not** chase already-cloned client apps.
 
 After auth / shell changes in **dylo-starter**, run

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Stacked questions that open in place: the pricing FAQ. Each item is its own filled card; the chevron turns a quarter on open.",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/accordion.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { ChevronRight } from 'lucide-react'\nimport { Accordion as AccordionPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * Stacked questions that open in place: the pricing FAQ. Each item is its own\n * filled card; the chevron turns a quarter on open.\n */\nexport function Accordion({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Root>) {\n  return <AccordionPrimitive.Root data-slot=\"accordion\" className={cn('flex flex-col gap-4', className)} {...props} />\n}\n\nexport function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {\n  return (\n    <AccordionPrimitive.Item\n      data-slot=\"accordion-item\"\n      className={cn('rounded-2xl border border-gray-3 bg-gray-1 transition ease-in-out hover:bg-gray-2', className)}\n      {...props}\n    />\n  )\n}\n\nexport function AccordionTrigger({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {\n  return (\n    <AccordionPrimitive.Header className=\"flex\">\n      <AccordionPrimitive.Trigger\n        data-slot=\"accordion-trigger\"\n        className={cn(\n          'group flex w-full cursor-pointer items-center rounded-2xl p-4 text-left text-base text-emphasis ring-gray-4 outline-hidden focus-visible:ring-2',\n          className\n        )}\n        {...props}\n      >\n        <ChevronRight\n          aria-hidden\n          className=\"mr-2 size-3.5 shrink-0 text-emphasis transition-transform duration-300 ease-in-out group-data-[state=open]:rotate-90\"\n        />\n        {children}\n      </AccordionPrimitive.Trigger>\n    </AccordionPrimitive.Header>\n  )\n}\n\nexport function AccordionContent({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof AccordionPrimitive.Content>) {\n  return (\n    <AccordionPrimitive.Content\n      data-slot=\"accordion-content\"\n      className=\"overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down\"\n      {...props}\n    >\n      <div className={cn('pr-4 pb-4 pl-10 text-base text-default', className)}>{children}</div>\n    </AccordionPrimitive.Content>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

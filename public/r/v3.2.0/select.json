@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "title": "Select",
+  "description": "A single-choice dropdown. The trigger matches Input; the menu is the shared popover surface. Filter bars use it for date range, status and API key.",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/select.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { Check, ChevronDown } from 'lucide-react'\nimport { Select as SelectPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * A single-choice dropdown. The trigger matches Input; the menu is the shared\n * popover surface. Filter bars use it for date range, status and API key.\n */\nexport const Select = SelectPrimitive.Root\nexport const SelectGroup = SelectPrimitive.Group\nexport const SelectValue = SelectPrimitive.Value\n\nexport function SelectTrigger({\n  className,\n  children,\n  size = 'sm',\n  ...props\n}: React.ComponentProps<typeof SelectPrimitive.Trigger> & { size?: 'sm' | 'md' }) {\n  return (\n    <SelectPrimitive.Trigger\n      data-slot=\"select-trigger\"\n      className={cn(\n        'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive pr-2.5 pl-3 text-left text-sm text-emphasis outline-hidden pointer-coarse:h-11 pointer-coarse:text-base',\n        'ring-focus transition duration-200 ease-in-out hover:bg-interactive-hover focus-visible:ring-2',\n        'disabled:cursor-not-allowed disabled:opacity-70 data-[placeholder]:text-placeholder',\n        'data-[state=open]:bg-interactive-hover [&>span]:min-w-0 [&>span]:flex-1 [&>span]:truncate',\n        size === 'sm' ? 'h-8' : 'h-10',\n        className\n      )}\n      {...props}\n    >\n      {children}\n      <SelectPrimitive.Icon asChild>\n        <ChevronDown className=\"size-4 shrink-0 text-default\" />\n      </SelectPrimitive.Icon>\n    </SelectPrimitive.Trigger>\n  )\n}\n\nexport function SelectContent({\n  className,\n  children,\n  position = 'popper',\n  ...props\n}: React.ComponentProps<typeof SelectPrimitive.Content>) {\n  return (\n    <SelectPrimitive.Portal>\n      <SelectPrimitive.Content\n        data-slot=\"select-content\"\n        position={position}\n        sideOffset={6}\n        className={cn(\n          'relative z-50 max-h-(--radix-select-content-available-height) min-w-36 overflow-hidden rounded-xl bg-overlay p-1 text-emphasis shadow-popover backdrop-blur-xl',\n          'data-[state=open]:animate-slide-down-fade',\n          position === 'popper' && 'w-full min-w-(--radix-select-trigger-width)',\n          className\n        )}\n        {...props}\n      >\n        <SelectPrimitive.Viewport className=\"scroll-py-1\">{children}</SelectPrimitive.Viewport>\n      </SelectPrimitive.Content>\n    </SelectPrimitive.Portal>\n  )\n}\n\nexport function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {\n  return (\n    <SelectPrimitive.Label\n      data-slot=\"select-label\"\n      className={cn('px-2 pt-2 pb-1 text-xs font-medium text-gray-10', className)}\n      {...props}\n    />\n  )\n}\n\nexport function SelectItem({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Item>) {\n  return (\n    <SelectPrimitive.Item\n      data-slot=\"select-item\"\n      className={cn(\n        'relative flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg pr-8 pl-2 text-sm text-default outline-hidden select-none pointer-coarse:h-11',\n        'data-[highlighted]:bg-interactive-hover data-[highlighted]:text-emphasis data-[state=checked]:text-emphasis',\n        'data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:size-4',\n        className\n      )}\n      {...props}\n    >\n      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>\n      <span className=\"absolute right-2 flex items-center\">\n        <SelectPrimitive.ItemIndicator>\n          <Check className=\"size-4\" />\n        </SelectPrimitive.ItemIndicator>\n      </span>\n    </SelectPrimitive.Item>\n  )\n}\n\nexport function SelectSeparator({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Separator>) {\n  return <SelectPrimitive.Separator className={cn('-mx-1 my-1 h-px bg-gray-a3', className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "The footer of a list: \"1-40 of 1,204\" on the left, previous and next on the right. Pass hrefs for links, or onPrevious / onNext for buttons.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/pagination.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport { ChevronLeft, ChevronRight } from 'lucide-react'\nimport * as React from 'react'\n\n/**\n * The footer of a list: \"1-40 of 1,204\" on the left, previous and next on the\n * right. Pass hrefs for links, or onPrevious / onNext for buttons.\n */\nexport function Pagination({\n  className,\n  from,\n  to,\n  total,\n  previousHref,\n  nextHref,\n  onPrevious,\n  onNext,\n}: {\n  className?: string\n  from: number\n  to: number\n  total: number\n  previousHref?: string\n  nextHref?: string\n  onPrevious?: () => void\n  onNext?: () => void\n}) {\n  const fmt = (n: number) => n.toLocaleString('en-US')\n  const hasPrev = from > 1\n  const hasNext = to < total\n  const control =\n    'inline-flex size-8 pointer-coarse:size-11 items-center justify-center rounded-lg border border-gray-a3 text-default transition-colors hover:bg-interactive-hover hover:text-emphasis focus-visible:ring-2 ring-focus focus-visible:outline-hidden aria-disabled:pointer-events-none aria-disabled:opacity-40'\n\n  const item = (\n    href: string | undefined,\n    onClick: (() => void) | undefined,\n    enabled: boolean,\n    label: string,\n    children: React.ReactNode\n  ) =>\n    href ? (\n      <a href={enabled ? href : undefined} aria-label={label} aria-disabled={!enabled} className={control}>\n        {children}\n      </a>\n    ) : (\n      <button\n        type=\"button\"\n        onClick={onClick}\n        aria-label={label}\n        aria-disabled={!enabled}\n        disabled={!enabled}\n        className={cn(control, 'cursor-pointer')}\n      >\n        {children}\n      </button>\n    )\n\n  return (\n    <nav\n      data-slot=\"pagination\"\n      aria-label=\"Pagination\"\n      className={cn('flex items-center justify-between gap-4 py-3', className)}\n    >\n      <p className=\"text-sm text-default\">\n        <span className=\"text-emphasis\">\n          {fmt(from)}-{fmt(to)}\n        </span>{' '}\n        of {fmt(total)}\n      </p>\n      <div className=\"flex items-center gap-1.5\">\n        {item(previousHref, onPrevious, hasPrev, 'Previous page', <ChevronLeft className=\"size-4\" />)}\n        {item(nextHref, onNext, hasNext, 'Next page', <ChevronRight className=\"size-4\" />)}\n      </div>\n    </nav>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

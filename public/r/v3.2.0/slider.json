@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "title": "Slider",
+  "description": "A range input: a 4px rail, a gradient fill and a 20px thumb that grows on hover. Pass `marks` to label the stops underneath, as the pricing slider does.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/slider.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { Slider as SliderPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * A range input: a 4px rail, a gradient fill and a 20px thumb that grows on\n * hover. Pass `marks` to label the stops underneath, as the pricing slider does.\n */\nexport function Slider({\n  className,\n  marks,\n  ...props\n}: React.ComponentProps<typeof SliderPrimitive.Root> & { marks?: React.ReactNode[] }) {\n  const values = props.value ?? props.defaultValue ?? [props.min ?? 0]\n  return (\n    <div data-slot=\"slider\" className={cn('flex w-full flex-col gap-4', className)}>\n      <SliderPrimitive.Root\n        className=\"relative flex h-5 w-full touch-none items-center select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-3\"\n        {...props}\n      >\n        <SliderPrimitive.Track className=\"relative h-1 w-full grow overflow-hidden rounded-full bg-gray-a3\">\n          <SliderPrimitive.Range className=\"absolute h-full rounded-full bg-linear-to-r from-gray-11 to-gray-12\" />\n        </SliderPrimitive.Track>\n        {values.map((_, i) => (\n          <SliderPrimitive.Thumb\n            key={i}\n            className={cn(\n              'block size-5 cursor-grab rounded-full bg-gray-12 shadow-sm outline-hidden transition-transform active:cursor-grabbing',\n              'ring-gray-a4 hover:scale-110 focus-visible:ring-3'\n            )}\n          />\n        ))}\n      </SliderPrimitive.Root>\n      {marks?.length ? (\n        <div className=\"pointer-events-none flex justify-between px-[0.5625rem]\">\n          {marks.map((mark, i) => (\n            <span\n              key={i}\n              className=\"flex w-0 flex-col items-center justify-center text-xs whitespace-nowrap text-gray-11\"\n            >\n              {mark}\n            </span>\n          ))}\n        </div>\n      ) : null}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "title": "Context menu",
+  "description": "The right-click menu. Same surface and items as DropdownMenu.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json",
+    "https://design.dylo.dev/r/v3.2.0/dropdown-menu.json",
+    "https://design.dylo.dev/r/v3.2.0/popover.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/context-menu.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { menuItemClass } from '@/registry/dylo/ui/dropdown-menu'\nimport { popoverSurface } from '@/registry/dylo/ui/popover'\nimport { ContextMenu as ContextMenuPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/** The right-click menu. Same surface and items as DropdownMenu. */\nexport const ContextMenu = ContextMenuPrimitive.Root\nexport const ContextMenuTrigger = ContextMenuPrimitive.Trigger\nexport const ContextMenuGroup = ContextMenuPrimitive.Group\n\nexport function ContextMenuContent({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {\n  return (\n    <ContextMenuPrimitive.Portal>\n      <ContextMenuPrimitive.Content\n        data-slot=\"context-menu-content\"\n        className={cn(\n          popoverSurface,\n          'max-h-(--radix-context-menu-content-available-height) min-w-44 overflow-x-hidden overflow-y-auto p-1',\n          className\n        )}\n        {...props}\n      />\n    </ContextMenuPrimitive.Portal>\n  )\n}\n\nexport function ContextMenuItem({\n  className,\n  variant,\n  ...props\n}: React.ComponentProps<typeof ContextMenuPrimitive.Item> & { variant?: 'destructive' }) {\n  return <ContextMenuPrimitive.Item data-variant={variant} className={cn(menuItemClass, className)} {...props} />\n}\n\nexport function ContextMenuSeparator({\n  className,\n  ...props\n}: React.ComponentProps<typeof ContextMenuPrimitive.Separator>) {\n  return <ContextMenuPrimitive.Separator className={cn('-mx-1 my-1 h-px bg-gray-a3', className)} {...props} />\n}\n\nexport function ContextMenuLabel({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Label>) {\n  return (\n    <ContextMenuPrimitive.Label\n      className={cn('px-2 pt-2 pb-1 text-xs font-medium text-gray-10', className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty state",
+  "description": "What a list shows before it has rows: an icon tile, a title, one sentence and the action that fills it. Sits on the faint canvas grid.",
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/empty-state.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport * as React from 'react'\n\n/**\n * What a list shows before it has rows: an icon tile, a title, one sentence\n * and the action that fills it. Sits on the faint canvas grid.\n */\nexport function EmptyState({\n  className,\n  icon,\n  title,\n  description,\n  action,\n  ...props\n}: Omit<React.ComponentProps<'div'>, 'title'> & {\n  icon?: React.ReactNode\n  title: React.ReactNode\n  description?: React.ReactNode\n  action?: React.ReactNode\n}) {\n  return (\n    <div\n      data-slot=\"empty-state\"\n      className={cn(\n        'relative flex flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border border-dashed border-gray-a4 px-6 py-16 text-center',\n        className\n      )}\n      {...props}\n    >\n      <div className=\"pointer-events-none absolute inset-0 grid-canvas [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]\" />\n      {icon ? (\n        <div className=\"relative flex size-12 items-center justify-center rounded-xl border border-gray-a4 bg-linear-to-b from-gray-a2 to-transparent text-emphasis [&_svg]:size-5\">\n          {icon}\n        </div>\n      ) : null}\n      <div className=\"relative flex max-w-sm flex-col gap-1\">\n        <p className=\"font-display effect-font-styling text-lg font-medium text-emphasis\">{title}</p>\n        {description ? <p className=\"text-sm text-default\">{description}</p> : null}\n      </div>\n      {action ? <div className=\"relative flex items-center gap-2\">{action}</div> : null}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

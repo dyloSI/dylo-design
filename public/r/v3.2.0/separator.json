@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "A 1px hairline. Pass children for the centred \"or\" divider of the auth screens.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/separator.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { Separator as SeparatorPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/** A 1px hairline. Pass children for the centred \"or\" divider of the auth screens. */\nexport function Separator({\n  className,\n  orientation = 'horizontal',\n  decorative = true,\n  children,\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive.Root>) {\n  if (children) {\n    return (\n      <div data-slot=\"separator-label\" className={cn('flex items-center gap-4', className)}>\n        <SeparatorPrimitive.Root decorative className=\"h-px flex-1 bg-gray-3\" />\n        <span className=\"text-sm text-default\">{children}</span>\n        <SeparatorPrimitive.Root decorative className=\"h-px flex-1 bg-gray-3\" />\n      </div>\n    )\n  }\n  return (\n    <SeparatorPrimitive.Root\n      data-slot=\"separator\"\n      decorative={decorative}\n      orientation={orientation}\n      className={cn('shrink-0 bg-gray-a3', orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px', className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

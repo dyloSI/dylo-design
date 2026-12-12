@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "A short label on hover or focus. Wrap the app (or the page) in TooltipProvider once.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/tooltip.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { Tooltip as TooltipPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * A short label on hover or focus. Wrap the app (or the page) in\n * TooltipProvider once.\n */\nexport function TooltipProvider({\n  delayDuration = 200,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.Provider>) {\n  return <TooltipPrimitive.Provider delayDuration={delayDuration} {...props} />\n}\n\nexport const Tooltip = TooltipPrimitive.Root\nexport const TooltipTrigger = TooltipPrimitive.Trigger\n\nexport function TooltipContent({\n  className,\n  sideOffset = 6,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.Content>) {\n  return (\n    <TooltipPrimitive.Portal>\n      <TooltipPrimitive.Content\n        data-slot=\"tooltip-content\"\n        sideOffset={sideOffset}\n        className={cn(\n          'z-50 max-w-64 rounded-lg bg-overlay px-2 py-1 text-xs text-emphasis shadow-popover backdrop-blur-xl',\n          'data-[state=closed]:animate-fade-out data-[state=delayed-open]:animate-fade-in',\n          className\n        )}\n        {...props}\n      />\n    </TooltipPrimitive.Portal>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

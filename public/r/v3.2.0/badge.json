@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "A status or label chip. The tone carries meaning, so use each one for its status only: success (delivered, verified), warning (delayed, pending), error (bounced, failed), info (opened, clicked), neutral (queued, sent).",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/badge.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport * as React from 'react'\n\n/**\n * A status or label chip. The tone carries meaning, so use each one for its\n * status only: success (delivered, verified), warning (delayed, pending),\n * error (bounced, failed), info (opened, clicked), neutral (queued, sent).\n */\nconst badgeVariants = cva(\n  [\n    'inline-flex w-fit shrink-0 items-center gap-1 truncate border font-medium whitespace-nowrap',\n    \"[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3\",\n  ],\n  {\n    variants: {\n      tone: {\n        neutral: 'border-gray-a3 bg-interactive text-default',\n        success: 'border-success-subtle bg-success text-success',\n        warning: 'border-warning-subtle bg-warning text-warning',\n        error: 'border-error-subtle bg-error text-error',\n        info: 'border-info-subtle bg-info text-info',\n        violet: 'border-violet-4 bg-violet-3 text-violet-11',\n        orange: 'border-orange-4 bg-orange-3 text-orange-11',\n        accent: 'border-transparent bg-accent text-on-accent',\n      },\n      size: {\n        sm: 'h-5 rounded-md px-1.5 text-xs',\n        md: 'h-6 rounded-lg px-2 text-xs font-semibold tracking-wide',\n      },\n    },\n    defaultVariants: { tone: 'neutral', size: 'sm' },\n  }\n)\n\nexport interface BadgeProps extends React.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}\n\nexport function Badge({ className, tone, size, ...props }: BadgeProps) {\n  return <span data-slot=\"badge\" className={cn(badgeVariants({ tone, size }), className)} {...props} />\n}\n\n/** A 8px status dot with an optional live ping. */\nexport function StatusDot({\n  className,\n  tone = 'neutral',\n  pulse = false,\n}: {\n  className?: string\n  tone?: 'neutral' | 'success' | 'warning' | 'error' | 'info'\n  pulse?: boolean\n}) {\n  const fill = {\n    neutral: 'bg-gray-9',\n    success: 'bg-green-9',\n    warning: 'bg-amber-9',\n    error: 'bg-red-9',\n    info: 'bg-blue-9',\n  }[tone]\n  return (\n    <span data-slot=\"status-dot\" className={cn('relative inline-flex size-2 shrink-0', className)}>\n      {pulse ? <span className={cn('absolute inset-0 animate-ping rounded-full opacity-60', fill)} /> : null}\n      <span className={cn('relative size-2 rounded-full', fill)} />\n    </span>\n  )\n}\n\nexport { badgeVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

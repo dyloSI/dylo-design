@@ -5,14 +5,25 @@ affects tokens, components, the Catalyst remap, fonts, brand-assets, or
 agent-rules:
 
 1. Land the change on `main`.
-2. Tag a semver release: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-3. In **dylo-starter**, the only template, and in dylo's own apps, re-install
-   with the pin (adjust paths if `components.json` targets differ):
+2. Publish the version, in a pull request of its own:
 
    ```bash
-   pnpm dlx shadcn@latest add dyloSI/dylo-design/theme#vX.Y.Z
+   pnpm registry:publish vX.Y.Z
+   ```
+
+   It writes `public/r/vX.Y.Z/`, which the site serves at
+   `design.dylo.dev/r/vX.Y.Z/<item>.json`. A version that exists is refused:
+   a published version never changes. Once merged, tag that commit:
+   `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+3. In **dylo-starter**, the only template, and in dylo's own apps, set the
+   version in `components.json` and install again:
+
+   ```bash
+   # "registries": { "@dylo": "https://design.dylo.dev/r/vX.Y.Z/{name}.json" }
+   pnpm dlx shadcn@latest add @dylo/theme
    # and each component the app installed, e.g.
-   pnpm dlx shadcn@latest add dyloSI/dylo-design/button#vX.Y.Z --overwrite
+   pnpm dlx shadcn@latest add @dylo/button --overwrite
    ```
 
    `catalyst-theme` only matters to a client app still on Catalyst.

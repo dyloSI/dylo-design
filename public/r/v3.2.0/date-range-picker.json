@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker",
+  "title": "Date range picker",
+  "description": "The list filter for time: a preset (\"Last 15 days\") or a custom from / to pair. Dates are ISO strings (yyyy-mm-dd).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json",
+    "https://design.dylo.dev/r/v3.2.0/button.json",
+    "https://design.dylo.dev/r/v3.2.0/input.json",
+    "https://design.dylo.dev/r/v3.2.0/popover.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/date-range-picker.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { Button } from '@/registry/dylo/ui/button'\nimport { Input } from '@/registry/dylo/ui/input'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/registry/dylo/ui/popover'\nimport { Calendar, Check, ChevronDown } from 'lucide-react'\nimport * as React from 'react'\n\nexport type DateRange = { preset?: string; from?: string; to?: string }\n\nconst DEFAULT_PRESETS = [\n  { value: 'today', label: 'Today' },\n  { value: 'yesterday', label: 'Yesterday' },\n  { value: '3d', label: 'Last 3 days' },\n  { value: '7d', label: 'Last 7 days' },\n  { value: '15d', label: 'Last 15 days' },\n  { value: '30d', label: 'Last 30 days' },\n]\n\n/**\n * The list filter for time: a preset (\"Last 15 days\") or a custom from / to\n * pair. Dates are ISO strings (yyyy-mm-dd).\n */\nexport function DateRangePicker({\n  value,\n  onValueChange,\n  presets = DEFAULT_PRESETS,\n  className,\n}: {\n  value?: DateRange\n  onValueChange?: (value: DateRange) => void\n  presets?: { value: string; label: string }[]\n  className?: string\n}) {\n  const [open, setOpen] = React.useState(false)\n  const [internal, setInternal] = React.useState<DateRange>(value ?? { preset: '15d' })\n  const range = value ?? internal\n  const [from, setFrom] = React.useState(range.from ?? '')\n  const [to, setTo] = React.useState(range.to ?? '')\n\n  const commit = (next: DateRange) => {\n    setInternal(next)\n    onValueChange?.(next)\n    setOpen(false)\n  }\n\n  const label = range.preset\n    ? (presets.find((p) => p.value === range.preset)?.label ?? range.preset)\n    : range.from && range.to\n      ? `${range.from} - ${range.to}`\n      : 'Custom range'\n\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger\n        className={cn(\n          'flex h-8 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive px-3 text-sm text-emphasis outline-hidden pointer-coarse:h-11 pointer-coarse:text-base',\n          'ring-focus transition duration-200 ease-in-out hover:bg-interactive-hover focus-visible:ring-2 data-[state=open]:bg-interactive-hover',\n          className\n        )}\n      >\n        <span className=\"flex min-w-0 items-center gap-2\">\n          <Calendar className=\"size-4 shrink-0 text-default\" />\n          <span className=\"truncate\">{label}</span>\n        </span>\n        <ChevronDown className=\"size-4 shrink-0 text-default\" />\n      </PopoverTrigger>\n      <PopoverContent className=\"max-h-(--radix-popover-content-available-height) w-64 overflow-y-auto p-1\">\n        <ul className=\"flex flex-col\">\n          {presets.map((p) => (\n            <li key={p.value}>\n              <button\n                type=\"button\"\n                onClick={() => commit({ preset: p.value })}\n                className=\"flex h-8 w-full cursor-pointer items-center justify-between rounded-lg px-2 text-sm text-default outline-hidden hover:bg-interactive-hover hover:text-emphasis focus-visible:bg-interactive-hover pointer-coarse:h-11\"\n              >\n                {p.label}\n                {range.preset === p.value ? <Check className=\"size-4\" /> : null}\n              </button>\n            </li>\n          ))}\n        </ul>\n        <div className=\"-mx-1 my-1 h-px bg-gray-a3\" />\n        <div className=\"flex flex-col gap-2 p-2\">\n          <span className=\"text-xs font-medium text-gray-10\">Custom range</span>\n          <div className=\"grid grid-cols-2 gap-2 pointer-coarse:grid-cols-1\">\n            <Input type=\"date\" aria-label=\"From\" value={from} onChange={(e) => setFrom(e.target.value)} />\n            <Input type=\"date\" aria-label=\"To\" value={to} onChange={(e) => setTo(e.target.value)} />\n          </div>\n          <Button variant=\"primary\" disabled={!from || !to} onClick={() => commit({ from, to })}>\n            Apply\n          </Button>\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "catalyst-theme",
+  "title": "dylo theme for Catalyst",
+  "description": "Remaps Tailwind's zinc and blue scales onto the dylo grays so existing Catalyst components follow the theme in light and dark. Import after dylo-theme.css.",
+  "registryDependencies": [
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/theme/dylo-catalyst.css",
+      "content": "/* dylo — Catalyst compatibility layer (v2).\n *\n * Only for apps built on the Catalyst UI Kit (dylo product apps and templates\n * from dylo-starter). Catalyst hard-codes Tailwind's `zinc` scale for\n * neutrals and `blue` for focus rings and the default accent. Rather than fork\n * every Catalyst component, this remaps both scales onto the dylo neutrals, so\n * every zinc-* / blue-* utility already in the app renders on-system.\n *\n * Catalyst switches light and dark itself with `dark:` variants, so these are\n * fixed values: the light end of zinc takes the light gray scale and the dark\n * end takes the dark one. Focus rings and the blue accent become neutral, the\n * way they are in the rest of the system.\n *\n * Import after dylo-theme.css:\n *\n *   @import 'tailwindcss';\n *   @import './dylo/dylo-theme.css';\n *   @import './dylo/dylo-catalyst.css';\n */\n\n@theme {\n  --color-zinc-50: #fdfdfd; /* background, light */\n  --color-zinc-100: #f0f0f0; /* gray-1, light */\n  --color-zinc-200: #d7d7d7; /* gray-3, light */\n  --color-zinc-300: #bebebe; /* gray-4, light */\n  --color-zinc-400: #989898; /* gray-5, light */\n  --color-zinc-500: #7e7e7e; /* gray-6, light */\n  --color-zinc-600: #4d4d4d; /* gray-11, light */\n  --color-zinc-700: #2f2f2f; /* gray-4, dark */\n  --color-zinc-800: #1b1b1b; /* gray-2, dark */\n  --color-zinc-900: #151515; /* gray-1, dark */\n  --color-zinc-950: #000000; /* background, dark */\n\n  --color-blue-400: #a3a3a3; /* gray-11, dark */\n  --color-blue-500: #7e7e7e;\n  --color-blue-600: #191919; /* gray-12, light */\n  --color-blue-700: #000000;\n}\n",
+      "type": "registry:file",
+      "target": "~/src/styles/dylo/dylo-catalyst.css"
+    }
+  ],
+  "type": "registry:theme"
+}

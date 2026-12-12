@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search",
+  "title": "Search",
+  "description": "The filter-bar search: leading magnifier, optional shortcut hint.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json",
+    "https://design.dylo.dev/r/v3.2.0/input.json",
+    "https://design.dylo.dev/r/v3.2.0/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/search.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport { Input, type InputProps } from '@/registry/dylo/ui/input'\nimport { Kbd } from '@/registry/dylo/ui/kbd'\nimport { Search as SearchIcon } from 'lucide-react'\nimport * as React from 'react'\n\n/** The filter-bar search: leading magnifier, optional shortcut hint. */\nexport function SearchField({\n  className,\n  shortcut,\n  placeholder = 'Search...',\n  ...props\n}: Omit<InputProps, 'leading' | 'trailing'> & { shortcut?: string[] }) {\n  return (\n    <Input\n      type=\"search\"\n      placeholder={placeholder}\n      leading={<SearchIcon />}\n      trailing={\n        shortcut ? (\n          <span className=\"mr-1.5 flex items-center gap-1\">\n            {shortcut.map((key) => (\n              <Kbd key={key}>{key}</Kbd>\n            ))}\n          </span>\n        ) : undefined\n      }\n      className={cn('[&::-webkit-search-cancel-button]:hidden', className)}\n      {...props}\n    />\n  )\n}\n\n/**\n * The button-shaped search that opens a command palette: the marketing\n * header's \"Search... cmd K\".\n */\nexport function SearchTrigger({ className, children = 'Search...', ...props }: React.ComponentProps<'button'>) {\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"search-trigger\"\n      className={cn(\n        'flex h-8 w-full min-w-48 cursor-pointer items-center justify-between gap-2 rounded-xl border border-interactive bg-interactive pr-1.5 pl-2.5 text-sm text-placeholder pointer-coarse:h-11 pointer-coarse:text-base',\n        'ring-focus transition duration-200 ease-in-out hover:bg-interactive-hover focus-visible:ring-2 focus-visible:outline-hidden',\n        className\n      )}\n      {...props}\n    >\n      <span className=\"flex items-center gap-2\">\n        <SearchIcon className=\"size-4 text-default\" />\n        {children}\n      </span>\n      <span className=\"flex items-center gap-1\">\n        <Kbd>&#8984;</Kbd>\n        <Kbd>K</Kbd>\n      </span>\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

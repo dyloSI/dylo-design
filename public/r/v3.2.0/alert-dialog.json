@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "title": "Alert dialog",
+  "description": "A confirmation that cannot be dismissed by clicking outside: delete a domain, revoke a key. Say what will happen in the description.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json",
+    "https://design.dylo.dev/r/v3.2.0/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/alert-dialog.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { buttonVariants } from '@/registry/dylo/ui/button'\nimport { AlertDialog as AlertDialogPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * A confirmation that cannot be dismissed by clicking outside: delete a\n * domain, revoke a key. Say what will happen in the description.\n */\nexport const AlertDialog = AlertDialogPrimitive.Root\nexport const AlertDialogTrigger = AlertDialogPrimitive.Trigger\n\nexport function AlertDialogContent({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {\n  return (\n    <AlertDialogPrimitive.Portal>\n      <AlertDialogPrimitive.Overlay className=\"fixed inset-0 z-50 bg-scrim backdrop-blur-[2px] data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in\" />\n      <AlertDialogPrimitive.Content\n        data-slot=\"alert-dialog-content\"\n        className={cn(\n          'fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col gap-5 rounded-2xl bg-background p-6 text-emphasis shadow-dialog outline-hidden',\n          'data-[state=closed]:animate-fade-out data-[state=open]:animate-scale-up-fade',\n          className\n        )}\n        {...props}\n      />\n    </AlertDialogPrimitive.Portal>\n  )\n}\n\nexport function AlertDialogHeader({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div className={cn('flex flex-col gap-1.5', className)} {...props} />\n}\n\nexport function AlertDialogFooter({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)} {...props} />\n}\n\nexport function AlertDialogTitle({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {\n  return (\n    <AlertDialogPrimitive.Title\n      className={cn('font-display effect-font-styling text-lg font-medium tracking-tight', className)}\n      {...props}\n    />\n  )\n}\n\nexport function AlertDialogDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {\n  return <AlertDialogPrimitive.Description className={cn('text-sm text-default', className)} {...props} />\n}\n\nexport function AlertDialogAction({\n  className,\n  destructive = false,\n  ...props\n}: React.ComponentProps<typeof AlertDialogPrimitive.Action> & { destructive?: boolean }) {\n  return (\n    <AlertDialogPrimitive.Action\n      className={cn(buttonVariants({ variant: destructive ? 'destructive' : 'primary' }), className)}\n      {...props}\n    />\n  )\n}\n\nexport function AlertDialogCancel({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel>) {\n  return <AlertDialogPrimitive.Cancel className={cn(buttonVariants({ variant: 'secondary' }), className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

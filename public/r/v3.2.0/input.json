@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "The text field. Translucent gray fill and hairline by default; `glass` is the larger frosted field of the auth screens. Pass `leading` or `trailing` for an icon, a prefix or an IconButton inside the field.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/input.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport * as React from 'react'\n\n/**\n * The text field. Translucent gray fill and hairline by default; `glass` is\n * the larger frosted field of the auth screens. Pass `leading` or `trailing`\n * for an icon, a prefix or an IconButton inside the field. On a touch screen\n * the text is 16px, because iOS zooms into a field with smaller text.\n */\nconst inputVariants = cva(\n  [\n    'peer relative w-full min-w-0 appearance-none border text-emphasis outline-hidden',\n    'transition duration-200 ease-in-out placeholder:text-placeholder',\n    'ring-focus focus-visible:ring-2',\n    'disabled:cursor-not-allowed disabled:text-default disabled:opacity-70',\n    'data-[state=read-only]:cursor-default data-[state=read-only]:bg-interactive-hover data-[state=read-only]:focus-visible:ring-0',\n    'data-[state=invalid]:border-error data-[state=invalid]:bg-error data-[state=invalid]:ring-error',\n    'file:mr-3 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-emphasis',\n  ],\n  {\n    variants: {\n      variant: {\n        default: 'border-interactive bg-interactive',\n        glass: 'border-2 glass ring-gray-a4 focus-visible:ring-1',\n      },\n      size: {\n        sm: 'h-8 rounded-xl px-3 text-sm pointer-coarse:h-11 pointer-coarse:text-base',\n        md: 'h-10 rounded-xl px-3 text-sm pointer-coarse:h-11 pointer-coarse:text-base',\n        lg: 'h-12 rounded-2xl px-4 text-sm pointer-coarse:text-base',\n      },\n    },\n    defaultVariants: { variant: 'default', size: 'sm' },\n  }\n)\n\nexport interface InputProps extends Omit<React.ComponentProps<'input'>, 'size'>, VariantProps<typeof inputVariants> {\n  invalid?: boolean\n  leading?: React.ReactNode\n  trailing?: React.ReactNode\n}\n\nexport function Input({ className, variant, size, invalid, readOnly, leading, trailing, ...props }: InputProps) {\n  const state = invalid ? 'invalid' : readOnly ? 'read-only' : undefined\n  const input = (\n    <input\n      data-slot=\"input\"\n      data-state={state}\n      aria-invalid={invalid || undefined}\n      readOnly={readOnly}\n      className={cn(inputVariants({ variant, size }), leading && 'pl-8', trailing && 'pr-9', className)}\n      {...props}\n    />\n  )\n\n  if (!leading && !trailing) return input\n\n  return (\n    <div data-slot=\"input-group\" className=\"relative flex w-full items-center\">\n      {leading ? (\n        <span className=\"pointer-events-none absolute left-2.5 z-10 flex items-center text-default [&_svg]:size-4\">\n          {leading}\n        </span>\n      ) : null}\n      {input}\n      {trailing ? (\n        <span className=\"absolute right-1 z-10 flex items-center gap-0.5 text-default\">{trailing}</span>\n      ) : null}\n    </div>\n  )\n}\n\nexport { inputVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

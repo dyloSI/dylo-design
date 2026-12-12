@@ -2,7 +2,7 @@
   "name": "dylo-design",
   "version": "1.0.0",
   "private": true,
-  "description": "The dylo design system — brand tokens, Tailwind theme, React components and brand assets, published as a shadcn source registry.",
+  "description": "The dylo design system \u2014 brand tokens, Tailwind theme, React components and brand assets, published as a shadcn source registry.",
   "homepage": "https://github.com/dyloSI/dylo-design#readme",
   "repository": {
     "type": "git",
@@ -20,7 +20,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "registry:validate": "shadcn registry validate ./registry.json"
+    "registry:validate": "shadcn registry validate ./registry.json",
+    "registry:publish": "node scripts/publish-registry.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

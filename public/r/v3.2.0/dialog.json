@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "A modal for a focused task: create an API key, add a domain, add a webhook. Header, body and a footer with the actions right-aligned.",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/dialog.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { X } from 'lucide-react'\nimport { Dialog as DialogPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * A modal for a focused task: create an API key, add a domain, add a webhook.\n * Header, body and a footer with the actions right-aligned.\n */\nexport const Dialog = DialogPrimitive.Root\nexport const DialogTrigger = DialogPrimitive.Trigger\nexport const DialogClose = DialogPrimitive.Close\nexport const DialogPortal = DialogPrimitive.Portal\n\nexport function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {\n  return (\n    <DialogPrimitive.Overlay\n      data-slot=\"dialog-overlay\"\n      className={cn(\n        'fixed inset-0 z-50 bg-scrim backdrop-blur-[2px] data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function DialogContent({\n  className,\n  children,\n  showClose = true,\n  ...props\n}: React.ComponentProps<typeof DialogPrimitive.Content> & { showClose?: boolean }) {\n  return (\n    <DialogPortal>\n      <DialogOverlay />\n      <DialogPrimitive.Content\n        data-slot=\"dialog-content\"\n        className={cn(\n          'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto',\n          'rounded-2xl bg-background text-emphasis shadow-dialog outline-hidden',\n          'data-[state=closed]:animate-fade-out data-[state=open]:animate-scale-up-fade',\n          className\n        )}\n        {...props}\n      >\n        {children}\n        {showClose ? (\n          <DialogPrimitive.Close\n            className=\"absolute top-4 right-4 inline-flex size-6 cursor-pointer items-center justify-center rounded-lg text-default ring-focus transition-colors hover:bg-interactive-hover hover:text-emphasis focus-visible:ring-2 focus-visible:outline-hidden pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5\"\n            aria-label=\"Close\"\n          >\n            <X className=\"size-4\" />\n          </DialogPrimitive.Close>\n        ) : null}\n      </DialogPrimitive.Content>\n    </DialogPortal>\n  )\n}\n\nexport function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"dialog-header\" className={cn('flex flex-col gap-1.5 px-6 pt-6 pr-12', className)} {...props} />\n}\n\nexport function DialogBody({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"dialog-body\" className={cn('flex flex-col gap-5 px-6 py-5', className)} {...props} />\n}\n\nexport function DialogFooter({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"dialog-footer\"\n      className={cn(\n        'flex flex-col-reverse gap-2 border-t border-gray-a3 px-6 py-4 sm:flex-row sm:justify-end',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {\n  return (\n    <DialogPrimitive.Title\n      data-slot=\"dialog-title\"\n      className={cn('font-display effect-font-styling text-lg font-medium tracking-tight text-emphasis', className)}\n      {...props}\n    />\n  )\n}\n\nexport function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {\n  return (\n    <DialogPrimitive.Description\n      data-slot=\"dialog-description\"\n      className={cn('text-sm text-default', className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

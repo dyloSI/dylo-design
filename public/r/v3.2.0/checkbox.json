@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "A 16px square check. Checked and indeterminate fill with the accent.",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/checkbox.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { Check, Minus } from 'lucide-react'\nimport { Checkbox as CheckboxPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/** A 16px square check. Checked and indeterminate fill with the accent. */\nexport function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        'peer group relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-gray-a5 bg-interactive outline-hidden',\n        'ring-focus transition-colors duration-150 ease-in-out hover:border-gray-a7 focus-visible:ring-2',\n        'data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=checked]:text-on-accent',\n        'data-[state=indeterminate]:border-accent data-[state=indeterminate]:bg-accent data-[state=indeterminate]:text-on-accent',\n        'disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:after:absolute pointer-coarse:after:-inset-2',\n        className\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator className=\"flex items-center justify-center\">\n        <Check strokeWidth={3} className=\"size-3 group-data-[state=indeterminate]:hidden\" />\n        <Minus strokeWidth={3} className=\"hidden size-3 group-data-[state=indeterminate]:block\" />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

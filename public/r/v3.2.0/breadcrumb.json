@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "The trail above a detail page: Domains > example.com.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/breadcrumb.tsx",
+      "content": "import { cn } from '@/lib/utils'\nimport { ChevronRight } from 'lucide-react'\nimport * as React from 'react'\n\n/** The trail above a detail page: Domains > example.com. */\nexport function Breadcrumb({\n  className,\n  items,\n}: {\n  className?: string\n  items: { label: React.ReactNode; href?: string }[]\n}) {\n  return (\n    <nav data-slot=\"breadcrumb\" aria-label=\"Breadcrumb\" className={cn('text-sm', className)}>\n      <ol className=\"flex flex-wrap items-center gap-1.5 text-default\">\n        {items.map((item, i) => {\n          const last = i === items.length - 1\n          return (\n            <li key={i} className=\"inline-flex items-center gap-1.5\">\n              {item.href && !last ? (\n                <a\n                  href={item.href}\n                  className=\"rounded-sm ring-focus transition-colors hover:text-emphasis focus-visible:ring-2 focus-visible:outline-hidden\"\n                >\n                  {item.label}\n                </a>\n              ) : (\n                <span aria-current={last ? 'page' : undefined} className={cn(last && 'text-emphasis')}>\n                  {item.label}\n                </span>\n              )}\n              {!last ? <ChevronRight aria-hidden className=\"size-3.5 text-gray-8\" /> : null}\n            </li>\n          )\n        })}\n      </ol>\n    </nav>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

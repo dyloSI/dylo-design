@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Popover",
+  "description": "The floating surface: near-opaque overlay fill, blur, a hairline ring.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/popover.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { Popover as PopoverPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\nexport const Popover = PopoverPrimitive.Root\nexport const PopoverTrigger = PopoverPrimitive.Trigger\nexport const PopoverAnchor = PopoverPrimitive.Anchor\nexport const PopoverClose = PopoverPrimitive.Close\n\n/** The floating surface: near-opaque overlay fill, blur, a hairline ring. */\nexport const popoverSurface =\n  'z-50 rounded-xl bg-overlay text-emphasis shadow-popover backdrop-blur-xl outline-hidden data-[state=open]:data-[side=bottom]:animate-slide-down-fade data-[state=open]:data-[side=top]:animate-slide-up-fade data-[state=open]:data-[side=left]:animate-fade-in data-[state=open]:data-[side=right]:animate-fade-in data-[state=closed]:animate-fade-out'\n\nexport function PopoverContent({\n  className,\n  align = 'start',\n  sideOffset = 6,\n  ...props\n}: React.ComponentProps<typeof PopoverPrimitive.Content>) {\n  return (\n    <PopoverPrimitive.Portal>\n      <PopoverPrimitive.Content\n        data-slot=\"popover-content\"\n        align={align}\n        sideOffset={sideOffset}\n        className={cn(popoverSurface, 'w-72 p-3', className)}\n        {...props}\n      />\n    </PopoverPrimitive.Portal>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

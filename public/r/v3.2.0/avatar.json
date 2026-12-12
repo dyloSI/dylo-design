@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "A person (round) or a team (rounded square). The fallback shows initials on a tinted tile.",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/avatar.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport { Avatar as AvatarPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\n/**\n * A person (round) or a team (rounded square). The fallback shows initials\n * on a tinted tile.\n */\nconst avatarVariants = cva('relative inline-flex shrink-0 overflow-hidden select-none', {\n  variants: {\n    shape: { circle: 'rounded-full', square: 'rounded-md' },\n    size: { xs: 'size-5 text-2xs', sm: 'size-6 text-xs', md: 'size-8 text-sm', lg: 'size-10 text-base' },\n  },\n  defaultVariants: { shape: 'circle', size: 'sm' },\n})\n\nexport interface AvatarProps\n  extends React.ComponentProps<typeof AvatarPrimitive.Root>, VariantProps<typeof avatarVariants> {\n  src?: string\n  alt?: string\n  fallback?: React.ReactNode\n  tone?: 'gray' | 'blue' | 'green' | 'violet' | 'orange'\n}\n\nconst tones = {\n  gray: 'bg-gray-a4 text-emphasis',\n  blue: 'bg-blue-9 text-white',\n  green: 'bg-green-9 text-white',\n  violet: 'bg-violet-9 text-white',\n  orange: 'bg-orange-9 text-white',\n}\n\nexport function Avatar({ className, shape, size, src, alt = '', fallback, tone = 'gray', ...props }: AvatarProps) {\n  return (\n    <AvatarPrimitive.Root data-slot=\"avatar\" className={cn(avatarVariants({ shape, size }), className)} {...props}>\n      {src ? <AvatarPrimitive.Image src={src} alt={alt} className=\"size-full object-cover\" /> : null}\n      <AvatarPrimitive.Fallback\n        className={cn('flex size-full items-center justify-center font-medium uppercase', tones[tone])}\n      >\n        {fallback}\n      </AvatarPrimitive.Fallback>\n    </AvatarPrimitive.Root>\n  )\n}\n\n/** Overlapping avatars, each ringed in the page colour. */\nexport function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"avatar-group\"\n      className={cn(\n        'flex items-center -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

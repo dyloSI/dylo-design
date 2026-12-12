@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "title": "Radio group",
+  "description": "A 16px ring; the checked dot is the accent.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://design.dylo.dev/r/v3.2.0/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dylo/ui/radio-group.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { RadioGroup as RadioGroupPrimitive } from 'radix-ui'\nimport * as React from 'react'\n\nexport function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {\n  return <RadioGroupPrimitive.Root data-slot=\"radio-group\" className={cn('grid gap-3', className)} {...props} />\n}\n\n/** A 16px ring; the checked dot is the accent. */\nexport function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {\n  return (\n    <RadioGroupPrimitive.Item\n      data-slot=\"radio-group-item\"\n      className={cn(\n        'peer relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gray-a5 bg-interactive outline-hidden',\n        'ring-focus transition-colors duration-150 ease-in-out hover:border-gray-a7 focus-visible:ring-2',\n        'disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-accent pointer-coarse:after:absolute pointer-coarse:after:-inset-2',\n        className\n      )}\n      {...props}\n    >\n      <RadioGroupPrimitive.Indicator className=\"size-2 rounded-full bg-accent\" />\n    </RadioGroupPrimitive.Item>\n  )\n}\n\n/**\n * A selectable card for choices that need a sentence: plan, region, sending\n * type. The whole card is the radio.\n */\nexport function RadioCard({\n  className,\n  title,\n  description,\n  ...props\n}: React.ComponentProps<typeof RadioGroupPrimitive.Item> & { title: React.ReactNode; description?: React.ReactNode }) {\n  return (\n    <RadioGroupPrimitive.Item\n      data-slot=\"radio-card\"\n      className={cn(\n        'group flex w-full cursor-pointer items-start gap-3 rounded-xl border border-gray-a3 bg-transparent p-3 text-left outline-hidden',\n        'ring-focus transition-colors duration-150 ease-in-out hover:bg-interactive focus-visible:ring-2',\n        'disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-gray-a6 data-[state=checked]:bg-interactive',\n        className\n      )}\n      {...props}\n    >\n      <span className=\"mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-gray-a5 group-data-[state=checked]:border-accent\">\n        <RadioGroupPrimitive.Indicator className=\"size-2 rounded-full bg-accent\" />\n      </span>\n      <span className=\"flex flex-col gap-0.5\">\n        <span className=\"text-sm font-medium text-emphasis\">{title}</span>\n        {description ? <span className=\"text-sm text-default\">{description}</span> : null}\n      </span>\n    </RadioGroupPrimitive.Item>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
